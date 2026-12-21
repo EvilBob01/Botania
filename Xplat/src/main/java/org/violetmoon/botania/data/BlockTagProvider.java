@@ -8,6 +8,11 @@
  */
 package org.violetmoon.botania.data;
 
+import java.util.Comparator;
+import java.util.Set;
+import java.util.concurrent.CompletableFuture;
+import java.util.function.Predicate;
+
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -29,22 +34,22 @@ import net.minecraft.world.level.block.WallSignBlock;
 
 import org.violetmoon.botania.api.BotaniaAPI;
 import org.violetmoon.botania.api.internal.OptionallyColored;
-import org.violetmoon.botania.common.block.*;
+import org.violetmoon.botania.common.block.BotaniaBlocks;
+import org.violetmoon.botania.common.block.BotaniaGrassBlock;
+import org.violetmoon.botania.common.block.OpenCrateBlock;
+import org.violetmoon.botania.common.block.PetalApothecaryBlock;
+import org.violetmoon.botania.common.block.PlatformBlock;
+import org.violetmoon.botania.common.block.PylonBlock;
 import org.violetmoon.botania.common.block.flower.FloatingFlowerBaseBlock;
 import org.violetmoon.botania.common.block.flower.SpecialFlowerBlock;
 import org.violetmoon.botania.common.block.mana.DrumBlock;
 import org.violetmoon.botania.common.block.mana.ManaPoolBlock;
 import org.violetmoon.botania.common.block.mana.ManaSpreaderBlock;
-import org.violetmoon.botania.common.block.red_string.RedStringBlock;
+import org.violetmoon.botania.common.block.redstring.RedStringBlock;
 import org.violetmoon.botania.common.helper.ColorHelper;
 import org.violetmoon.botania.common.lib.BotaniaTags;
 import org.violetmoon.botania.common.lib.LibBlockNames;
 import org.violetmoon.botania.data.util.DummyTagLookup;
-
-import java.util.Comparator;
-import java.util.Set;
-import java.util.concurrent.CompletableFuture;
-import java.util.function.Predicate;
 
 public class BlockTagProvider extends IntrinsicHolderTagsProvider<Block> {
 	public static final Predicate<Block> BOTANIA_BLOCK =

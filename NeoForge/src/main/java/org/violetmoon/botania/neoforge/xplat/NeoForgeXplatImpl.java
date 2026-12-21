@@ -9,6 +9,10 @@
 
 package org.violetmoon.botania.neoforge.xplat;
 
+import java.util.List;
+import java.util.Optional;
+import java.util.function.Supplier;
+
 import net.minecraft.advancements.Advancement;
 import net.minecraft.advancements.AdvancementHolder;
 import net.minecraft.core.BlockPos;
@@ -58,9 +62,11 @@ import net.minecraft.world.level.block.state.properties.WoodType;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.AABB;
+
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.fml.ModList;
 import net.neoforged.fml.loading.FMLLoader;
+import net.neoforged.neoforge.capabilities.BlockCapabilityCache;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.client.event.RegisterClientReloadListenersEvent;
 import net.neoforged.neoforge.common.ItemAbilities;
@@ -80,8 +86,6 @@ import net.neoforged.neoforge.items.IItemHandler;
 import net.neoforged.neoforge.items.ItemHandlerHelper;
 import net.neoforged.neoforge.network.PacketDistributor;
 
-import org.apache.commons.lang3.function.TriFunction;
-import org.jetbrains.annotations.Nullable;
 import org.violetmoon.botania.api.BotaniaAPI;
 import org.violetmoon.botania.api.attachment.DataIdBase;
 import org.violetmoon.botania.api.capability.BlockApiNoContext;
@@ -92,7 +96,9 @@ import org.violetmoon.botania.api.capability.ItemApiNoContext;
 import org.violetmoon.botania.api.capability.ItemApiWithContext;
 import org.violetmoon.botania.api.corporea.CorporeaRequestMatcher;
 import org.violetmoon.botania.api.corporea.CorporeaSpark;
-import org.violetmoon.botania.api.mana.*;
+import org.violetmoon.botania.api.mana.ManaBlockType;
+import org.violetmoon.botania.api.mana.ManaNetworkAction;
+import org.violetmoon.botania.api.mana.ManaReceiver;
 import org.violetmoon.botania.api.neoforge.BotaniaNeoForgeCapabilities;
 import org.violetmoon.botania.api.neoforge.corporea.CorporeaIndexRequestEvent;
 import org.violetmoon.botania.api.neoforge.corporea.CorporeaRequestEvent;
@@ -101,18 +107,18 @@ import org.violetmoon.botania.api.neoforge.mana.ManaItemsEvent;
 import org.violetmoon.botania.api.neoforge.mana.ManaNetworkEvent;
 import org.violetmoon.botania.api.neoforge.mana.ManaProficiencyEvent;
 import org.violetmoon.botania.api.neoforge.recipe.ElvenPortalUpdateEvent;
-import org.violetmoon.botania.common.block.block_entity.red_string.RedStringContainerBlockEntity;
+import org.violetmoon.botania.common.block.entity.redstring.RedStringContainerBlockEntity;
 import org.violetmoon.botania.common.handler.EquipmentHandler;
 import org.violetmoon.botania.common.lib.BotaniaTags;
 import org.violetmoon.botania.integration.speedrunigt.BotaniaSpeedrunCategories;
+import org.violetmoon.botania.neoforge.attachments.NeoForgeEntityAttachments;
 import org.violetmoon.botania.neoforge.integration.curios.CurioIntegration;
-import org.violetmoon.botania.neoforge.internal_caps.NeoForgeInternalEntityCapabilities;
 import org.violetmoon.botania.neoforge.mixin.AbstractFurnaceBlockEntityNeoForgeAccessor;
+import org.violetmoon.botania.xplat.BlockInventoryAccess;
 import org.violetmoon.botania.xplat.XplatAbstractions;
 
-import java.util.List;
-import java.util.Optional;
-import java.util.function.Supplier;
+import org.apache.commons.lang3.function.TriFunction;
+import org.jetbrains.annotations.Nullable;
 
 public class NeoForgeXplatImpl implements XplatAbstractions {
 
@@ -186,17 +192,17 @@ public class NeoForgeXplatImpl implements XplatAbstractions {
 	@Nullable
 	@Override
 	public <T> T getEntityData(DataIdBase<T> id, Entity entity) {
-		return entity.getExistingDataOrNull(NeoForgeInternalEntityCapabilities.getAttachmentTypeById(id));
+		return entity.getExistingDataOrNull(NeoForgeEntityAttachments.getAttachmentTypeById(id));
 	}
 
 	@Override
 	public <T> void setEntityData(DataIdBase<T> id, Entity entity, T data) {
-		entity.setData(NeoForgeInternalEntityCapabilities.getAttachmentTypeById(id), data);
+		entity.setData(NeoForgeEntityAttachments.getAttachmentTypeById(id), data);
 	}
 
 	@Override
 	public void removeEntityData(DataIdBase<?> id, Entity entity) {
-		entity.removeData(NeoForgeInternalEntityCapabilities.getAttachmentTypeById(id));
+		entity.removeData(NeoForgeEntityAttachments.getAttachmentTypeById(id));
 	}
 
 	@Override
@@ -287,29 +293,137 @@ public class NeoForgeXplatImpl implements XplatAbstractions {
 	}
 
 	@Override
-	public boolean hasInventory(Level level, BlockPos pos, Direction sideOfPos) {
-		return level.getCapability(Capabilities.ItemHandler.BLOCK, pos, sideOfPos) != null;
+	public @Nullable BlockInventoryAccess getInventoryAccess(Level level, BlockPos pos, @Nullable Direction sideOfPos,
+			boolean cached) {
+		if (cached) {
+			if (level instanceof ServerLevel serverLevel) {
+				return new CachedNeoForgeBlockInventoryAccess(serverLevel, pos, sideOfPos);
+			}
+			throw new IllegalArgumentException("Cannot obtain cached inventory access on clients");
+		}
+		return NeoForgeBlockInventoryAccess.tryGet(level, pos, sideOfPos);
 	}
 
-	@Override
-	public ItemStack insertToInventory(Level level, BlockPos pos, Direction sideOfPos, ItemStack toInsert, boolean simulate) {
-		BlockState state = level.getBlockState(pos);
-		IItemHandler itemHandler = level.getCapability(Capabilities.ItemHandler.BLOCK, pos, state, null, sideOfPos);
+	private static class CachedNeoForgeBlockInventoryAccess implements BlockInventoryAccess {
+		private final BlockCapabilityCache<IItemHandler, @Nullable Direction> cache;
+		private @Nullable Boolean cachedSingleItemInsert;
 
-		// can't do incremental simulations
-		if (simulate || !state.is(BotaniaTags.Blocks.SINGLE_ITEM_INSERT)) {
-			return ItemHandlerHelper.insertItemStacked(itemHandler, toInsert, simulate);
+		public CachedNeoForgeBlockInventoryAccess(ServerLevel level, BlockPos pos,
+				@Nullable Direction side) {
+			cache = BlockCapabilityCache.create(Capabilities.ItemHandler.BLOCK, level, pos, side, () -> true,
+					() -> cachedSingleItemInsert = null);
 		}
 
-		int maxInserts = toInsert.getCount();
-		for (int i = 0; i < maxInserts; i++) {
-			ItemStack single = toInsert.copyWithCount(1);
-			if (!ItemHandlerHelper.insertItemStacked(itemHandler, single, false).isEmpty()) {
-				break;
+		private boolean isSingleItemInsert() {
+			if (cachedSingleItemInsert == null) {
+				cachedSingleItemInsert = cache.level().getBlockState(cache.pos())
+						.is(BotaniaTags.Blocks.SINGLE_ITEM_INSERT);
 			}
-			toInsert.setCount(toInsert.getCount() - 1);
+
+			return cachedSingleItemInsert;
 		}
-		return toInsert;
+
+		@Override
+		public boolean hasInventory() {
+			return cache.getCapability() != null;
+		}
+
+		@Override
+		public ItemStack insert(ItemStack stack) {
+			if (stack.isEmpty()) {
+				return ItemStack.EMPTY;
+			}
+
+			var itemHandler = cache.getCapability();
+			if (itemHandler == null) {
+				return stack;
+			}
+
+			return insertItemsInternal(itemHandler, stack, isSingleItemInsert());
+		}
+
+		@Override
+		public boolean insertEntirely(ItemStack stack) {
+			if (stack.isEmpty()) {
+				return true;
+			}
+
+			var itemHandler = cache.getCapability();
+			if (itemHandler == null) {
+				return false;
+			}
+
+			return insertItemsEntirelyInternal(itemHandler, stack, isSingleItemInsert());
+		}
+	}
+
+	private record NeoForgeBlockInventoryAccess(IItemHandler itemHandler, boolean singleItemInsert) implements BlockInventoryAccess {
+
+		public static @Nullable BlockInventoryAccess tryGet(Level level, BlockPos pos, @Nullable Direction side) {
+			BlockState state = level.getBlockState(pos);
+			IItemHandler cap = level.getCapability(Capabilities.ItemHandler.BLOCK, pos, state, null, side);
+
+			return cap != null
+					? new NeoForgeBlockInventoryAccess(cap, state.is(BotaniaTags.Blocks.SINGLE_ITEM_INSERT))
+					: null;
+		}
+
+		@Override
+		public boolean hasInventory() {
+			return true;
+		}
+
+		@Override
+		public ItemStack insert(ItemStack stack) {
+			if (stack.isEmpty()) {
+				return ItemStack.EMPTY;
+			}
+
+			return insertItemsInternal(itemHandler, stack, singleItemInsert);
+		}
+
+		@Override
+		public boolean insertEntirely(ItemStack stack) {
+			if (stack.isEmpty()) {
+				return true;
+			}
+
+			return insertItemsEntirelyInternal(itemHandler, stack, singleItemInsert);
+		}
+
+	}
+
+	private static ItemStack insertItemsInternal(IItemHandler itemHandler, ItemStack stack, boolean useSingleItemInsert) {
+		if (useSingleItemInsert) {
+			int maxInserts = stack.getCount();
+			for (int i = 0; i < maxInserts; i++) {
+				ItemStack single = stack.copyWithCount(1);
+				if (!ItemHandlerHelper.insertItemStacked(itemHandler, single, false).isEmpty()) {
+					break;
+				}
+				stack.setCount(stack.getCount() - 1);
+			}
+			return stack;
+		}
+		return ItemHandlerHelper.insertItemStacked(itemHandler, stack, false);
+	}
+
+	private static boolean insertItemsEntirelyInternal(IItemHandler itemHandler, ItemStack stack,
+			boolean useSingleItemInsert) {
+		// can't do incremental simulations; assume if full stack insert works, so will individual item inserts
+		if (!ItemHandlerHelper.insertItemStacked(itemHandler, stack, true).isEmpty()) {
+			return false;
+		}
+
+		ItemStack remainder = insertItemsInternal(itemHandler, stack, useSingleItemInsert);
+
+		if (!remainder.isEmpty()) {
+			// assumption did not hold up, this might be an implementation error in the target item handler
+			BotaniaAPI.LOGGER.warn("Item handler {} left unexpected remainder after insert (single? {}): {}{}",
+					itemHandler, useSingleItemInsert, remainder, remainder.getComponentsPatch(),
+					new IllegalStateException("Inserting entire stack failed after successful simulation"));
+		}
+		return true;
 	}
 
 	@Override

@@ -8,7 +8,11 @@
  */
 package org.violetmoon.botania.common.entity;
 
-import com.google.common.base.Predicates;
+import java.util.ArrayList;
+import java.util.LinkedHashSet;
+import java.util.List;
+import java.util.Set;
+
 import com.mojang.blaze3d.platform.Window;
 
 import net.minecraft.ChatFormatting;
@@ -34,8 +38,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
 
-import org.jetbrains.annotations.Nullable;
-import org.violetmoon.botania.api.block.WandHUD;
+import org.violetmoon.botania.api.client.capability.WandHUD;
 import org.violetmoon.botania.api.corporea.CorporeaNode;
 import org.violetmoon.botania.api.corporea.CorporeaSpark;
 import org.violetmoon.botania.client.core.helper.RenderHelper;
@@ -47,7 +50,8 @@ import org.violetmoon.botania.common.item.BotaniaItems;
 import org.violetmoon.botania.common.item.WandOfTheForestItem;
 import org.violetmoon.botania.common.lib.BotaniaTags;
 
-import java.util.*;
+import com.google.common.base.Predicates;
+import org.jetbrains.annotations.Nullable;
 
 public class CorporeaSparkEntity extends SparkBaseEntity implements CorporeaSpark {
 	private static final int SCAN_RANGE = 8;

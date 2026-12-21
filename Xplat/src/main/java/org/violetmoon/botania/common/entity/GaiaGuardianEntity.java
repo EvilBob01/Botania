@@ -8,10 +8,17 @@
  */
 package org.violetmoon.botania.common.entity;
 
-import com.google.common.base.Suppliers;
-import com.google.common.collect.ImmutableList;
-
-import it.unimi.dsi.fastutil.Pair;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+import java.util.OptionalInt;
+import java.util.UUID;
+import java.util.WeakHashMap;
+import java.util.function.Function;
+import java.util.function.Supplier;
+import java.util.function.ToIntFunction;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.advancements.CriteriaTriggers;
@@ -36,7 +43,7 @@ import net.minecraft.server.level.ServerEntity;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.BlockTags;
-import net.minecraft.util.*;
+import net.minecraft.util.Mth;
 import net.minecraft.util.random.WeightedRandomList;
 import net.minecraft.util.valueproviders.IntProvider;
 import net.minecraft.world.BossEvent;
@@ -72,16 +79,15 @@ import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.scores.Team;
 
-import org.jetbrains.annotations.Nullable;
 import org.violetmoon.botania.api.BotaniaAPI;
-import org.violetmoon.botania.api.block.Bound;
+import org.violetmoon.botania.api.block.entity.Bound;
 import org.violetmoon.botania.api.configdata.GaiaFightConfiguration;
 import org.violetmoon.botania.api.configdata.MobSpawnData;
-import org.violetmoon.botania.api.internal.GaiaFightParticipant;
+import org.violetmoon.botania.api.entity.attachment.GaiaFightParticipant;
 import org.violetmoon.botania.client.fx.WispParticleData;
 import org.violetmoon.botania.common.advancements.GaiaGuardianNoArmorTrigger;
 import org.violetmoon.botania.common.block.BotaniaBlocks;
-import org.violetmoon.botania.common.block.block_entity.flower.functional.LooniumBlockEntity;
+import org.violetmoon.botania.common.block.entity.flower.functional.LooniumBlockEntity;
 import org.violetmoon.botania.common.handler.BotaniaSounds;
 import org.violetmoon.botania.common.helper.BotaniaMonsterTeam;
 import org.violetmoon.botania.common.helper.MathHelper;
@@ -98,10 +104,10 @@ import org.violetmoon.botania.xplat.XplatAbstractions;
 import vazkii.patchouli.api.IMultiblock;
 import vazkii.patchouli.api.PatchouliAPI;
 
-import java.util.*;
-import java.util.function.Function;
-import java.util.function.Supplier;
-import java.util.function.ToIntFunction;
+import com.google.common.base.Suppliers;
+import com.google.common.collect.ImmutableList;
+import it.unimi.dsi.fastutil.Pair;
+import org.jetbrains.annotations.Nullable;
 
 import static org.violetmoon.botania.api.BotaniaAPI.botaniaRL;
 import static org.violetmoon.botania.common.helper.PlayerHelper.isTruePlayer;
@@ -174,7 +180,7 @@ public class GaiaGuardianEntity extends Mob {
 
 	private static final String TAG_INVUL_TIME = "invulTime";
 	private static final String TAG_AGGRO = "aggro";
-	private static final String TAG_SOURCE = "source";
+	private static final String TAG_SOURCE_POS = "sourcePos";
 	private static final String TAG_MOB_SPAWN_TICKS = "mobSpawnTicks";
 	private static final String TAG_HARD_MODE = "hardMode";
 	private static final String TAG_PLAYER_COUNT = "playerCount";
@@ -495,7 +501,7 @@ public class GaiaGuardianEntity extends Mob {
 		cmp.putBoolean(TAG_AGGRO, aggro);
 		cmp.putInt(TAG_MOB_SPAWN_TICKS, mobSpawnTicks);
 
-		cmp.put(TAG_SOURCE, NbtUtils.writeBlockPos(source));
+		cmp.put(TAG_SOURCE_POS, NbtUtils.writeBlockPos(source));
 
 		cmp.putBoolean(TAG_HARD_MODE, hardMode);
 		cmp.putInt(TAG_PLAYER_COUNT, getInitialPlayerCount());
@@ -508,7 +514,7 @@ public class GaiaGuardianEntity extends Mob {
 		aggro = cmp.getBoolean(TAG_AGGRO);
 		mobSpawnTicks = cmp.getInt(TAG_MOB_SPAWN_TICKS);
 
-		setSource(NbtUtils.readBlockPos(cmp, TAG_SOURCE).orElse(Bound.UNBOUND_POS));
+		setSource(NbtUtils.readBlockPos(cmp, TAG_SOURCE_POS).orElse(Bound.UNBOUND_POS));
 
 		setHardMode(cmp.getBoolean(TAG_HARD_MODE));
 		setInitialPlayerCount(cmp.contains(TAG_PLAYER_COUNT) ? cmp.getInt(TAG_PLAYER_COUNT) : 1);

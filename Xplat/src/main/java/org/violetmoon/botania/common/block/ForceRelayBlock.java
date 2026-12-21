@@ -8,6 +8,9 @@
  */
 package org.violetmoon.botania.common.block;
 
+import java.util.HashMap;
+import java.util.Map;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
@@ -29,17 +32,16 @@ import net.minecraft.world.level.block.state.properties.PistonType;
 import net.minecraft.world.level.material.PushReaction;
 import net.minecraft.world.level.saveddata.SavedData;
 
-import org.jetbrains.annotations.Nullable;
 import org.violetmoon.botania.api.BotaniaAPI;
-import org.violetmoon.botania.api.block.WandBindable;
-import org.violetmoon.botania.api.block.Wandable;
+import org.violetmoon.botania.api.block.capabilities.WandBindable;
+import org.violetmoon.botania.api.block.capabilities.Wandable;
 import org.violetmoon.botania.common.handler.BotaniaSounds;
 import org.violetmoon.botania.common.helper.ForcePushHelper;
 import org.violetmoon.botania.common.item.lens.ForceLens;
 import org.violetmoon.botania.network.clientbound.ParticleBeamEffectPacket;
 import org.violetmoon.botania.xplat.XplatAbstractions;
 
-import java.util.*;
+import org.jetbrains.annotations.Nullable;
 
 public class ForceRelayBlock extends Block {
 
@@ -118,7 +120,7 @@ public class ForceRelayBlock extends Block {
 
 				XplatAbstractions.INSTANCE.sendToNear(level, pos, new ParticleBeamEffectPacket(sourcePos, pos));
 			}
-			level.playSound(null, player.getX(), player.getY(), player.getZ(), BotaniaSounds.DING, SoundSource.PLAYERS, 1F, 1F);
+			level.playSound(null, player.getX(), player.getY(), player.getZ(), BotaniaSounds.WAND_DING, SoundSource.PLAYERS, 1F, 1F);
 			return true;
 		}
 

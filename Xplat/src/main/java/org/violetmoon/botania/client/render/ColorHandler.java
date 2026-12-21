@@ -8,6 +8,10 @@
  */
 package org.violetmoon.botania.client.render;
 
+import java.util.Optional;
+import java.util.Random;
+import java.util.function.Predicate;
+
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.color.block.BlockColor;
 import net.minecraft.client.color.item.ItemColor;
@@ -27,25 +31,23 @@ import net.minecraft.world.level.block.state.BlockState;
 import org.violetmoon.botania.api.BotaniaAPI;
 import org.violetmoon.botania.api.brew.Brew;
 import org.violetmoon.botania.api.brew.BrewItem;
+import org.violetmoon.botania.api.item.capability.ManaItem;
 import org.violetmoon.botania.api.mana.BurstProperties;
-import org.violetmoon.botania.api.mana.ManaItem;
 import org.violetmoon.botania.client.core.handler.ClientTickHandler;
 import org.violetmoon.botania.common.block.BotaniaBlocks;
 import org.violetmoon.botania.common.block.PlatformBlock;
-import org.violetmoon.botania.common.block.block_entity.PlatformBlockEntity;
+import org.violetmoon.botania.common.block.entity.PlatformBlockEntity;
 import org.violetmoon.botania.common.block.mana.ManaPoolBlock;
 import org.violetmoon.botania.common.brew.BotaniaBrews;
 import org.violetmoon.botania.common.component.BotaniaDataComponents;
-import org.violetmoon.botania.common.item.*;
+import org.violetmoon.botania.common.item.BotaniaItems;
+import org.violetmoon.botania.common.item.ManaBlasterItem;
+import org.violetmoon.botania.common.item.WandOfTheForestItem;
 import org.violetmoon.botania.common.item.equipment.bauble.TaintedBloodPendantItem;
-import org.violetmoon.botania.common.item.equipment.tool.terrasteel.TerraShattererItem;
+import org.violetmoon.botania.common.item.equipment.tool.TerraShattererItem;
 import org.violetmoon.botania.common.item.lens.LensItem;
 import org.violetmoon.botania.common.item.material.MysticalPetalItem;
 import org.violetmoon.botania.mixin.client.MinecraftAccessor;
-
-import java.util.Optional;
-import java.util.Random;
-import java.util.function.Predicate;
 
 public final class ColorHandler {
 
@@ -175,11 +177,7 @@ public final class ColorHandler {
 			if (brew == BotaniaBrews.FALLBACK) {
 				return stack.getItem() instanceof TaintedBloodPendantItem ? 0xFFC6000E : 0xFF989898;
 			}
-
-			float speed = stack.is(BotaniaItems.BREW_FLASK) || stack.is(BotaniaItems.BREW_VIAL) ? 0.1f : 0.2f;
-			int add = (int) (Mth.sin(ClientTickHandler.getUiAnimationTicks() * speed) * 24);
-
-			return addToColor(brew.getColor(stack), add);
+			return FastColor.ARGB32.opaque(brew.getColor(stack));
 		}, BotaniaItems.TAINTED_BLOOD_PENDANT, BotaniaItems.INCENSE_STICK, BotaniaItems.BREW_FLASK, BotaniaItems.BREW_VIAL
 		);
 

@@ -8,7 +8,8 @@
  */
 package org.violetmoon.botania.client.gui;
 
-import com.google.common.collect.Iterables;
+import java.util.List;
+
 import com.mojang.blaze3d.platform.Window;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
@@ -37,22 +38,21 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult;
 
-import org.lwjgl.opengl.GL11;
 import org.violetmoon.botania.api.BotaniaAPI;
-import org.violetmoon.botania.api.block.MonocleHud;
-import org.violetmoon.botania.api.block.WandHUD;
-import org.violetmoon.botania.api.mana.ManaItem;
+import org.violetmoon.botania.api.client.capability.MonocleHud;
+import org.violetmoon.botania.api.client.capability.WandHUD;
+import org.violetmoon.botania.api.item.capability.ManaItem;
 import org.violetmoon.botania.api.mana.ManaItemHandler;
 import org.violetmoon.botania.api.recipe.ManaInfusionRecipe;
 import org.violetmoon.botania.client.core.handler.ClientTickHandler;
 import org.violetmoon.botania.client.core.helper.RenderHelper;
 import org.violetmoon.botania.client.lib.ResourcesLib;
 import org.violetmoon.botania.common.block.BotaniaBlocks;
-import org.violetmoon.botania.common.block.block_entity.PetalApothecaryBlockEntity;
-import org.violetmoon.botania.common.block.block_entity.RunicAltarBlockEntity;
-import org.violetmoon.botania.common.block.block_entity.corporea.CorporeaCrystalCubeBlockEntity;
-import org.violetmoon.botania.common.block.block_entity.corporea.CorporeaIndexBlockEntity;
-import org.violetmoon.botania.common.block.block_entity.mana.ManaPoolBlockEntity;
+import org.violetmoon.botania.common.block.entity.PetalApothecaryBlockEntity;
+import org.violetmoon.botania.common.block.entity.RunicAltarBlockEntity;
+import org.violetmoon.botania.common.block.entity.corporea.CorporeaCrystalCubeBlockEntity;
+import org.violetmoon.botania.common.block.entity.corporea.CorporeaIndexBlockEntity;
+import org.violetmoon.botania.common.block.entity.mana.ManaPoolBlockEntity;
 import org.violetmoon.botania.common.handler.EquipmentHandler;
 import org.violetmoon.botania.common.helper.PlayerHelper;
 import org.violetmoon.botania.common.item.AssemblyHaloItem;
@@ -66,7 +66,8 @@ import org.violetmoon.botania.common.lib.BotaniaTags;
 import org.violetmoon.botania.xplat.BotaniaConfig;
 import org.violetmoon.botania.xplat.XplatAbstractions;
 
-import java.util.List;
+import com.google.common.collect.Iterables;
+import org.lwjgl.opengl.GL11;
 
 public final class HUDHandler {
 

@@ -9,6 +9,9 @@
 
 package org.violetmoon.botania.xplat;
 
+import java.util.List;
+import java.util.function.Supplier;
+
 import net.minecraft.advancements.Advancement;
 import net.minecraft.advancements.AdvancementHolder;
 import net.minecraft.core.BlockPos;
@@ -52,8 +55,6 @@ import net.minecraft.world.level.block.state.properties.WoodType;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.phys.AABB;
 
-import org.apache.commons.lang3.function.TriFunction;
-import org.jetbrains.annotations.Nullable;
 import org.violetmoon.botania.api.BotaniaAPI;
 import org.violetmoon.botania.api.ServiceUtil;
 import org.violetmoon.botania.api.attachment.DataIdBase;
@@ -65,12 +66,15 @@ import org.violetmoon.botania.api.capability.ItemApiNoContext;
 import org.violetmoon.botania.api.capability.ItemApiWithContext;
 import org.violetmoon.botania.api.corporea.CorporeaRequestMatcher;
 import org.violetmoon.botania.api.corporea.CorporeaSpark;
-import org.violetmoon.botania.api.mana.*;
-import org.violetmoon.botania.common.block.block_entity.red_string.RedStringContainerBlockEntity;
+import org.violetmoon.botania.api.mana.ManaBlockType;
+import org.violetmoon.botania.api.mana.ManaNetworkAction;
+import org.violetmoon.botania.api.mana.ManaReceiver;
+import org.violetmoon.botania.common.block.entity.redstring.RedStringContainerBlockEntity;
 import org.violetmoon.botania.common.handler.EquipmentHandler;
 
-import java.util.List;
-import java.util.function.Supplier;
+import org.apache.commons.lang3.function.TriFunction;
+import org.jetbrains.annotations.Contract;
+import org.jetbrains.annotations.Nullable;
 
 import static org.violetmoon.botania.integration.speedrunigt.BotaniaSpeedrunCategories.BotaniaSpeedrunCategory;
 
@@ -120,8 +124,10 @@ public interface XplatAbstractions {
 	boolean extractFluidFromPlayerItem(Player player, InteractionHand hand, Fluid fluid);
 	boolean insertFluidIntoPlayerItem(Player player, InteractionHand hand, Fluid fluid);
 	ItemStack fillItemWithWater(ItemStack stackToFill, Player player);
-	boolean hasInventory(Level level, BlockPos pos, Direction sideOfPos);
-	ItemStack insertToInventory(Level level, BlockPos pos, Direction sideOfPos, ItemStack toInsert, boolean simulate);
+
+	@Nullable
+	@Contract("_,_,_,true -> !null")
+	BlockInventoryAccess getInventoryAccess(Level level, BlockPos pos, @Nullable Direction sideOfPos, boolean cached);
 
 	// Events
 	boolean fireCorporeaRequestEvent(CorporeaRequestMatcher matcher, int itemCount, CorporeaSpark spark, boolean dryRun);

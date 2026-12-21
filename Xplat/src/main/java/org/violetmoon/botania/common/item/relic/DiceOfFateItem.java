@@ -8,7 +8,9 @@
  */
 package org.violetmoon.botania.common.item.relic;
 
-import com.google.common.base.Suppliers;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.function.Supplier;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
@@ -26,7 +28,7 @@ import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 
-import org.violetmoon.botania.api.item.Relic;
+import org.violetmoon.botania.api.item.capability.Relic;
 import org.violetmoon.botania.client.gui.TooltipHandler;
 import org.violetmoon.botania.common.handler.BotaniaSounds;
 import org.violetmoon.botania.common.helper.PlayerHelper;
@@ -34,9 +36,7 @@ import org.violetmoon.botania.common.item.BotaniaItems;
 import org.violetmoon.botania.common.loot.BotaniaLootTables;
 import org.violetmoon.botania.xplat.BotaniaConfig;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.function.Supplier;
+import com.google.common.base.Suppliers;
 
 public class DiceOfFateItem extends RelicItem {
 	public DiceOfFateItem(Properties props) {

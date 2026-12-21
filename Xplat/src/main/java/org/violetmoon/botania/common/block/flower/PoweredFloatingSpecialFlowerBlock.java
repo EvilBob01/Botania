@@ -9,6 +9,8 @@
 
 package org.violetmoon.botania.common.block.flower;
 
+import java.util.function.Supplier;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.context.BlockPlaceContext;
@@ -20,9 +22,7 @@ import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 
 import org.violetmoon.botania.api.block.RedstoneSensitiveBlock;
-import org.violetmoon.botania.api.block_entity.SpecialFlowerBlockEntity;
-
-import java.util.function.Supplier;
+import org.violetmoon.botania.api.block.entity.SpecialFlowerBlockEntity;
 
 public class PoweredFloatingSpecialFlowerBlock extends FloatingSpecialFlowerBlock implements RedstoneSensitiveBlock {
 	public PoweredFloatingSpecialFlowerBlock(Properties props,

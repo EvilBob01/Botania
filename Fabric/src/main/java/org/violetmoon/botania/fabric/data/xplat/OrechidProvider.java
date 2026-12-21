@@ -9,8 +9,8 @@
  */
 package org.violetmoon.botania.fabric.data.xplat;
 
-import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
-import net.fabricmc.fabric.api.datagen.v1.provider.FabricRecipeProvider;
+import java.util.concurrent.CompletableFuture;
+
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.resources.ResourceLocation;
@@ -19,18 +19,24 @@ import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 
-import org.jetbrains.annotations.Nullable;
+import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
+import net.fabricmc.fabric.api.datagen.v1.provider.FabricRecipeProvider;
+
 import org.violetmoon.botania.api.recipe.StateIngredient;
 import org.violetmoon.botania.common.block.BotaniaBlocks;
-import org.violetmoon.botania.common.block.block_entity.flower.functional.MarimorphosisBlockEntity;
-import org.violetmoon.botania.common.block.block_entity.flower.functional.OrechidBlockEntity;
-import org.violetmoon.botania.common.block.block_entity.flower.functional.OrechidIgnemBlockEntity;
-import org.violetmoon.botania.common.crafting.*;
+import org.violetmoon.botania.common.block.entity.flower.functional.MarimorphosisBlockEntity;
+import org.violetmoon.botania.common.block.entity.flower.functional.OrechidBlockEntity;
+import org.violetmoon.botania.common.block.entity.flower.functional.OrechidIgnemBlockEntity;
+import org.violetmoon.botania.common.crafting.BotaniaRecipeTypes;
+import org.violetmoon.botania.common.crafting.MarimorphosisRecipe;
+import org.violetmoon.botania.common.crafting.OrechidIgnemRecipe;
+import org.violetmoon.botania.common.crafting.OrechidRecipe;
+import org.violetmoon.botania.common.crafting.StateIngredients;
 import org.violetmoon.botania.common.lib.BotaniaTags;
 import org.violetmoon.botania.data.util.BotaniaRecipeHelper;
 import org.violetmoon.botania.fabric.data.FabricDatagenInitializer;
 
-import java.util.concurrent.CompletableFuture;
+import org.jetbrains.annotations.Nullable;
 
 public class OrechidProvider extends FabricRecipeProvider {
 

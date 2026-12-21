@@ -9,6 +9,9 @@
 
 package org.violetmoon.botania.common.capabilities;
 
+import java.util.List;
+import java.util.function.Predicate;
+
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.ItemLike;
@@ -17,12 +20,12 @@ import org.violetmoon.botania.api.capability.registration.ApiIdRegistration;
 import org.violetmoon.botania.api.capability.registration.ApiProviderRegistration;
 import org.violetmoon.botania.api.capability.registration.ItemRegistrationNoContext;
 import org.violetmoon.botania.api.capability.registration.ItemRegistrationWithContext;
-import org.violetmoon.botania.api.item.AvatarWieldable;
-import org.violetmoon.botania.api.item.BlockProvider;
-import org.violetmoon.botania.api.item.CoordBoundItem;
-import org.violetmoon.botania.api.item.HourglassMaterial;
-import org.violetmoon.botania.api.item.Relic;
-import org.violetmoon.botania.api.mana.ManaItem;
+import org.violetmoon.botania.api.item.capability.AvatarWieldable;
+import org.violetmoon.botania.api.item.capability.BlockProvider;
+import org.violetmoon.botania.api.item.capability.CoordBoundItem;
+import org.violetmoon.botania.api.item.capability.HourglassMaterial;
+import org.violetmoon.botania.api.item.capability.ManaItem;
+import org.violetmoon.botania.api.item.capability.Relic;
 import org.violetmoon.botania.common.component.BotaniaDataComponents;
 import org.violetmoon.botania.common.impl.mana.DefaultManaItemImpl;
 import org.violetmoon.botania.common.item.BlackHoleTalismanItem;
@@ -44,9 +47,6 @@ import org.violetmoon.botania.common.item.rod.LandsRodItem;
 import org.violetmoon.botania.common.item.rod.PlentifulMantleRodItem;
 import org.violetmoon.botania.common.item.rod.SkiesRodItem;
 import org.violetmoon.botania.common.item.rod.UnstableReservoirRodItem;
-
-import java.util.List;
-import java.util.function.Predicate;
 
 public final class ItemCapabilities {
 

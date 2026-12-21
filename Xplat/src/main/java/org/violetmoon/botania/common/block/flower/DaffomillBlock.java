@@ -9,6 +9,8 @@
 
 package org.violetmoon.botania.common.block.flower;
 
+import java.util.function.Supplier;
+
 import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
 import net.minecraft.world.effect.MobEffect;
@@ -21,9 +23,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 
-import org.violetmoon.botania.api.block_entity.SpecialFlowerBlockEntity;
-
-import java.util.function.Supplier;
+import org.violetmoon.botania.api.block.entity.SpecialFlowerBlockEntity;
 
 public class DaffomillBlock extends PoweredSpecialFlowerBlock {
 

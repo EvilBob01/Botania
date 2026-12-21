@@ -9,6 +9,14 @@
 
 package org.violetmoon.botania.neoforge.client;
 
+import java.io.IOException;
+import java.io.UncheckedIOException;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Objects;
+import java.util.function.Function;
+import java.util.stream.Stream;
+
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
 import net.minecraft.client.model.HumanoidModel;
@@ -28,13 +36,29 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
+
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
-import net.neoforged.neoforge.client.event.*;
+import net.neoforged.neoforge.client.event.ClientChatEvent;
+import net.neoforged.neoforge.client.event.ClientTickEvent;
+import net.neoforged.neoforge.client.event.CustomizeGuiOverlayEvent;
+import net.neoforged.neoforge.client.event.EntityRenderersEvent;
+import net.neoforged.neoforge.client.event.InputEvent;
+import net.neoforged.neoforge.client.event.ModelEvent;
+import net.neoforged.neoforge.client.event.RecipesUpdatedEvent;
+import net.neoforged.neoforge.client.event.RegisterClientTooltipComponentFactoriesEvent;
+import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
+import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
+import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
+import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
+import net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent;
+import net.neoforged.neoforge.client.event.RegisterShadersEvent;
+import net.neoforged.neoforge.client.event.RenderTooltipEvent;
+import net.neoforged.neoforge.client.event.ScreenEvent;
 import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
 import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
 import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
@@ -43,12 +67,17 @@ import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
 
 import org.violetmoon.botania.api.BotaniaAPI;
 import org.violetmoon.botania.api.BotaniaAPIClient;
+import org.violetmoon.botania.api.item.capability.ManaItem;
 import org.violetmoon.botania.api.mana.ManaBarTooltip;
-import org.violetmoon.botania.api.mana.ManaItem;
 import org.violetmoon.botania.api.neoforge.BotaniaNeoForgeCapabilities;
 import org.violetmoon.botania.client.BotaniaClientCapabilities;
 import org.violetmoon.botania.client.BotaniaItemProperties;
-import org.violetmoon.botania.client.core.handler.*;
+import org.violetmoon.botania.client.core.handler.BossBarHandler;
+import org.violetmoon.botania.client.core.handler.ClientTickHandler;
+import org.violetmoon.botania.client.core.handler.CorporeaInputHandler;
+import org.violetmoon.botania.client.core.handler.DebugHandler;
+import org.violetmoon.botania.client.core.handler.KonamiHandler;
+import org.violetmoon.botania.client.core.handler.MiscellaneousModels;
 import org.violetmoon.botania.client.core.helper.CoreShaders;
 import org.violetmoon.botania.client.core.proxy.ClientProxy;
 import org.violetmoon.botania.client.fx.BotaniaParticles;
@@ -64,24 +93,18 @@ import org.violetmoon.botania.client.model.armor.ArmorModels;
 import org.violetmoon.botania.client.render.BlockRenderLayers;
 import org.violetmoon.botania.client.render.ColorHandler;
 import org.violetmoon.botania.client.render.entity.EntityRenderers;
+import org.violetmoon.botania.client.xplat.ClientXplatAbstractions;
 import org.violetmoon.botania.common.block.BotaniaBlocks;
-import org.violetmoon.botania.common.block.block_entity.corporea.CorporeaIndexBlockEntity;
+import org.violetmoon.botania.common.block.entity.corporea.CorporeaIndexBlockEntity;
 import org.violetmoon.botania.common.handler.BotaniaRecipeIngredientsCache;
 import org.violetmoon.botania.common.item.BotaniaItems;
-import org.violetmoon.botania.common.item.equipment.armor.manasteel.ManasteelArmorItem;
+import org.violetmoon.botania.common.item.equipment.armor.ManasteelArmorItem;
 import org.violetmoon.botania.common.item.equipment.bauble.RingOfDexterousMotionItem;
-import org.violetmoon.botania.xplat.ClientXplatAbstractions;
+import org.violetmoon.botania.neoforge.client.model.NeoForgeFloatingFlowerModel;
+import org.violetmoon.botania.neoforge.client.model.NeoForgeManaBlasterModel;
 import org.violetmoon.botania.xplat.XplatAbstractions;
 
 import vazkii.patchouli.api.BookDrawScreenEvent;
-
-import java.io.IOException;
-import java.io.UncheckedIOException;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Objects;
-import java.util.function.Function;
-import java.util.stream.Stream;
 
 import static org.violetmoon.botania.api.BotaniaAPI.botaniaRL;
 

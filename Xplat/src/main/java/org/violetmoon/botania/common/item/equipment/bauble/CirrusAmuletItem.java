@@ -8,6 +8,10 @@
  */
 package org.violetmoon.botania.common.item.equipment.bauble;
 
+import java.util.Collections;
+import java.util.Set;
+import java.util.WeakHashMap;
+
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 
@@ -26,14 +30,10 @@ import net.minecraft.world.item.ItemStack;
 import org.violetmoon.botania.client.core.handler.MiscellaneousModels;
 import org.violetmoon.botania.client.render.AccessoryRenderRegistry;
 import org.violetmoon.botania.client.render.AccessoryRenderer;
+import org.violetmoon.botania.client.xplat.ClientXplatAbstractions;
 import org.violetmoon.botania.common.item.BotaniaItems;
 import org.violetmoon.botania.common.proxy.Proxy;
 import org.violetmoon.botania.network.serverbound.JumpPacket;
-import org.violetmoon.botania.xplat.ClientXplatAbstractions;
-
-import java.util.Collections;
-import java.util.Set;
-import java.util.WeakHashMap;
 
 public class CirrusAmuletItem extends BaubleItem {
 

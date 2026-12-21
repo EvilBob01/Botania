@@ -9,25 +9,25 @@
  */
 package org.violetmoon.botania.fabric.data.xplat;
 
-import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
-import net.fabricmc.fabric.api.datagen.v1.provider.FabricRecipeProvider;
+import java.util.Arrays;
+import java.util.concurrent.CompletableFuture;
+
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Blocks;
+
+import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
+import net.fabricmc.fabric.api.datagen.v1.provider.FabricRecipeProvider;
 
 import org.violetmoon.botania.api.BotaniaAPI;
 import org.violetmoon.botania.api.brew.Brew;
 import org.violetmoon.botania.common.brew.BotaniaBrews;
 import org.violetmoon.botania.common.crafting.BotanicalBreweryRecipe;
 import org.violetmoon.botania.common.item.BotaniaItems;
-
-import java.util.Arrays;
-import java.util.concurrent.CompletableFuture;
 
 import static org.violetmoon.botania.api.BotaniaAPI.botaniaRL;
 
@@ -69,15 +69,15 @@ public class BrewProvider extends FabricRecipeProvider {
 				Items.NETHER_WART, Items.SPIDER_EYE, Items.GOLDEN_CARROT);
 		make(recipeOutput, BotaniaBrews.SHIELDING,
 				Items.NETHER_WART, Items.GOLDEN_APPLE, Items.POTATO);
+		make(recipeOutput, BotaniaBrews.FEATHER_FEET,
+				Ingredient.of(Items.NETHER_WART), Ingredient.of(Items.FEATHER),
+				Ingredient.of(Items.PHANTOM_MEMBRANE));
 
 		make(recipeOutput, BotaniaBrews.OVERLOAD,
 				Items.NETHER_WART, Items.BLAZE_POWDER, Items.SUGAR, Items.GLOWSTONE_DUST,
 				BotaniaItems.MANASTEEL_INGOT, Items.SPIDER_EYE);
 		make(recipeOutput, BotaniaBrews.CROSSED_SOULS,
 				Items.NETHER_WART, Blocks.SOUL_SAND, Items.PAPER, Items.APPLE, Items.BONE);
-		make(recipeOutput, BotaniaBrews.FEATHER_FEET,
-				Ingredient.of(Items.NETHER_WART), Ingredient.of(Items.FEATHER),
-				Ingredient.of(Items.LEATHER), Ingredient.of(ItemTags.WOOL));
 		make(recipeOutput, BotaniaBrews.VANITYS_EMPTINESS,
 				Items.NETHER_WART, Items.GUNPOWDER, Items.ROTTEN_FLESH, Items.BONE, Items.STRING, Items.ENDER_PEARL);
 		make(recipeOutput, BotaniaBrews.CRIMSON_SHADE,

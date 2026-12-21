@@ -9,24 +9,25 @@
 
 package org.violetmoon.botania.client.capabilities;
 
+import java.util.List;
+import java.util.function.Function;
+import java.util.function.Predicate;
+
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.decoration.ItemFrame;
 
-import org.jetbrains.annotations.Nullable;
-import org.violetmoon.botania.api.block.MonocleHud;
-import org.violetmoon.botania.api.block.WandHUD;
 import org.violetmoon.botania.api.capability.registration.ApiIdRegistration;
 import org.violetmoon.botania.api.capability.registration.ApiProviderRegistration;
 import org.violetmoon.botania.api.capability.registration.EntityRegistrationNoContext;
+import org.violetmoon.botania.api.client.capability.MonocleHud;
+import org.violetmoon.botania.api.client.capability.WandHUD;
 import org.violetmoon.botania.client.gui.monocle.ItemFrameHud;
 import org.violetmoon.botania.common.entity.BotaniaEntities;
 import org.violetmoon.botania.common.entity.CorporeaSparkEntity;
 import org.violetmoon.botania.common.entity.ManaSparkEntity;
 
-import java.util.List;
-import java.util.function.Function;
-import java.util.function.Predicate;
+import org.jetbrains.annotations.Nullable;
 
 public final class ClientEntityCapabilities {
 

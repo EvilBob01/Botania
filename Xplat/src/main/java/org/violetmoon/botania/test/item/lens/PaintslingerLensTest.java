@@ -19,14 +19,13 @@ import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.CandleBlock;
 
-import org.violetmoon.botania.common.block.block_entity.BotaniaBlockEntities;
+import org.violetmoon.botania.common.block.entity.BotaniaBlockEntities;
 import org.violetmoon.botania.common.item.BotaniaItems;
 import org.violetmoon.botania.test.TestingUtil;
 
 public class PaintslingerLensTest {
 
-	// TODO: test structure data needs upgrading; maybe useful as first datafixer test, but optional result for now
-	@GameTest(template = "botania:item/lens/paintslinger_lens", required = false)
+	@GameTest(template = "botania:item/lens/paintslinger_lens")
 	public void testPainting(GameTestHelper helper) {
 		BlockPos spreaderPos = new BlockPos(2, 5, 2);
 		BlockPos buttonPos = new BlockPos(2, 5, 3);

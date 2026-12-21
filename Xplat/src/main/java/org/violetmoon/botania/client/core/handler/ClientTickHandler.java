@@ -8,18 +8,18 @@
  */
 package org.violetmoon.botania.client.core.handler;
 
-import com.google.common.collect.ImmutableList;
-
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
 
 import org.violetmoon.botania.client.gui.ItemsRemainingRenderHandler;
-import org.violetmoon.botania.client.render.block_entity.RedStringBlockEntityRenderer;
-import org.violetmoon.botania.common.block.block_entity.flower.functional.VinculotusBlockEntity;
+import org.violetmoon.botania.client.render.blockentity.RedStringBlockEntityRenderer;
+import org.violetmoon.botania.common.block.entity.flower.functional.VinculotusBlockEntity;
 import org.violetmoon.botania.common.handler.ManaNetworkHandler;
 import org.violetmoon.botania.common.helper.PlayerHelper;
 import org.violetmoon.botania.common.item.LexicaBotaniaItem;
 import org.violetmoon.botania.common.item.WandOfTheForestItem;
+
+import com.google.common.collect.ImmutableList;
 
 public final class ClientTickHandler {
 

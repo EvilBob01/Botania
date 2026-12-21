@@ -9,31 +9,13 @@
 
 package org.violetmoon.botania.fabric.xplat;
 
-import com.redlimerl.speedrunigt.timer.InGameTimer;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.Executor;
+import java.util.function.Supplier;
 
-import net.fabricmc.api.EnvType;
-import net.fabricmc.fabric.api.networking.v1.PlayerLookup;
-import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
-import net.fabricmc.fabric.api.object.builder.v1.block.type.BlockSetTypeBuilder;
-import net.fabricmc.fabric.api.object.builder.v1.block.type.WoodTypeBuilder;
-import net.fabricmc.fabric.api.registry.FuelRegistry;
-import net.fabricmc.fabric.api.resource.IdentifiableResourceReloadListener;
-import net.fabricmc.fabric.api.resource.ResourceManagerHelper;
-import net.fabricmc.fabric.api.screenhandler.v1.ExtendedScreenHandlerFactory;
-import net.fabricmc.fabric.api.screenhandler.v1.ExtendedScreenHandlerType;
-import net.fabricmc.fabric.api.transfer.v1.context.ContainerItemContext;
-import net.fabricmc.fabric.api.transfer.v1.fluid.FluidConstants;
-import net.fabricmc.fabric.api.transfer.v1.fluid.FluidStorage;
-import net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariant;
-import net.fabricmc.fabric.api.transfer.v1.item.ItemStorage;
-import net.fabricmc.fabric.api.transfer.v1.item.ItemVariant;
-import net.fabricmc.fabric.api.transfer.v1.item.base.SingleStackStorage;
-import net.fabricmc.fabric.api.transfer.v1.storage.Storage;
-import net.fabricmc.fabric.api.transfer.v1.transaction.Transaction;
-import net.fabricmc.fabric.impl.datagen.FabricDataGenHelper;
-import net.fabricmc.fabric.impl.recipe.ingredient.ShapelessMatch;
-import net.fabricmc.fabric.mixin.transfer.BucketItemAccessor;
-import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.advancements.Advancement;
 import net.minecraft.advancements.AdvancementHolder;
 import net.minecraft.core.BlockPos;
@@ -86,9 +68,31 @@ import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.AABB;
 
-import org.apache.commons.lang3.function.TriFunction;
-import org.jetbrains.annotations.Nullable;
-import org.jetbrains.annotations.UnknownNullability;
+import net.fabricmc.api.EnvType;
+import net.fabricmc.fabric.api.lookup.v1.block.BlockApiCache;
+import net.fabricmc.fabric.api.networking.v1.PlayerLookup;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
+import net.fabricmc.fabric.api.object.builder.v1.block.type.BlockSetTypeBuilder;
+import net.fabricmc.fabric.api.object.builder.v1.block.type.WoodTypeBuilder;
+import net.fabricmc.fabric.api.registry.FuelRegistry;
+import net.fabricmc.fabric.api.resource.IdentifiableResourceReloadListener;
+import net.fabricmc.fabric.api.resource.ResourceManagerHelper;
+import net.fabricmc.fabric.api.screenhandler.v1.ExtendedScreenHandlerFactory;
+import net.fabricmc.fabric.api.screenhandler.v1.ExtendedScreenHandlerType;
+import net.fabricmc.fabric.api.transfer.v1.context.ContainerItemContext;
+import net.fabricmc.fabric.api.transfer.v1.fluid.FluidConstants;
+import net.fabricmc.fabric.api.transfer.v1.fluid.FluidStorage;
+import net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariant;
+import net.fabricmc.fabric.api.transfer.v1.item.ItemStorage;
+import net.fabricmc.fabric.api.transfer.v1.item.ItemVariant;
+import net.fabricmc.fabric.api.transfer.v1.item.base.SingleStackStorage;
+import net.fabricmc.fabric.api.transfer.v1.storage.Storage;
+import net.fabricmc.fabric.api.transfer.v1.transaction.Transaction;
+import net.fabricmc.fabric.impl.datagen.FabricDataGenHelper;
+import net.fabricmc.fabric.impl.recipe.ingredient.ShapelessMatch;
+import net.fabricmc.fabric.mixin.transfer.BucketItemAccessor;
+import net.fabricmc.loader.api.FabricLoader;
+
 import org.violetmoon.botania.api.BotaniaAPI;
 import org.violetmoon.botania.api.attachment.DataIdBase;
 import org.violetmoon.botania.api.capability.BlockApiNoContext;
@@ -107,25 +111,26 @@ import org.violetmoon.botania.api.fabric.mana.ManaItemsCallback;
 import org.violetmoon.botania.api.fabric.mana.ManaNetworkCallback;
 import org.violetmoon.botania.api.fabric.mana.ManaProficiencyCallback;
 import org.violetmoon.botania.api.fabric.recipe.ElvenPortalUpdateCallback;
-import org.violetmoon.botania.api.mana.*;
-import org.violetmoon.botania.common.block.block_entity.red_string.RedStringContainerBlockEntity;
+import org.violetmoon.botania.api.mana.ManaBlockType;
+import org.violetmoon.botania.api.mana.ManaNetworkAction;
+import org.violetmoon.botania.api.mana.ManaReceiver;
+import org.violetmoon.botania.common.block.entity.redstring.RedStringContainerBlockEntity;
 import org.violetmoon.botania.common.handler.EquipmentHandler;
 import org.violetmoon.botania.common.lib.BotaniaTags;
 import org.violetmoon.botania.common.proxy.Proxy;
-import org.violetmoon.botania.fabric.block_entity.FabricRedStringContainerBlockEntity;
+import org.violetmoon.botania.fabric.attachments.FabricEntityAttachments;
+import org.violetmoon.botania.fabric.block.entity.FabricRedStringContainerBlockEntity;
+import org.violetmoon.botania.fabric.integration.energy.FluxfieldTRStorage;
 import org.violetmoon.botania.fabric.integration.speedrunigt.BotaniaSpeedrunIGTPlugin;
-import org.violetmoon.botania.fabric.integration.tr_energy.FluxfieldTRStorage;
 import org.violetmoon.botania.fabric.integration.trinkets.TrinketsIntegration;
-import org.violetmoon.botania.fabric.internal_caps.FabricInternalEntityAttachments;
 import org.violetmoon.botania.fabric.mixin.AbstractFurnaceBlockEntityFabricAccessor;
+import org.violetmoon.botania.xplat.BlockInventoryAccess;
 import org.violetmoon.botania.xplat.XplatAbstractions;
 
-import java.util.LinkedHashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.concurrent.CompletableFuture;
-import java.util.concurrent.Executor;
-import java.util.function.Supplier;
+import com.redlimerl.speedrunigt.timer.InGameTimer;
+import org.apache.commons.lang3.function.TriFunction;
+import org.jetbrains.annotations.Nullable;
+import org.jetbrains.annotations.UnknownNullability;
 
 import static org.violetmoon.botania.api.BotaniaAPI.botaniaRL;
 import static org.violetmoon.botania.integration.speedrunigt.BotaniaSpeedrunCategories.BotaniaSpeedrunCategory;
@@ -203,17 +208,17 @@ public class FabricXplatImpl implements XplatAbstractions {
 	@Nullable
 	@Override
 	public <T> T getEntityData(DataIdBase<T> id, Entity entity) {
-		return entity.getAttached(FabricInternalEntityAttachments.getAttachmentTypeById(id));
+		return entity.getAttached(FabricEntityAttachments.getAttachmentTypeById(id));
 	}
 
 	@Override
 	public <T> void setEntityData(DataIdBase<T> id, Entity entity, T data) {
-		entity.setAttached(FabricInternalEntityAttachments.getAttachmentTypeById(id), data);
+		entity.setAttached(FabricEntityAttachments.getAttachmentTypeById(id), data);
 	}
 
 	@Override
 	public void removeEntityData(DataIdBase<?> id, Entity entity) {
-		entity.removeAttached(FabricInternalEntityAttachments.getAttachmentTypeById(id));
+		entity.removeAttached(FabricEntityAttachments.getAttachmentTypeById(id));
 	}
 
 	private static class SingleStackEntityStorage extends SingleStackStorage {
@@ -326,51 +331,143 @@ public class FabricXplatImpl implements XplatAbstractions {
 	}
 
 	@Override
-	public boolean hasInventory(Level level, BlockPos pos, Direction sideOfPos) {
-		var state = level.getBlockState(pos);
-		var be = level.getBlockEntity(pos);
-		return ItemStorage.SIDED.find(level, pos, state, be, sideOfPos) != null;
+	public @Nullable BlockInventoryAccess getInventoryAccess(Level level, BlockPos pos, @Nullable Direction sideOfPos,
+			boolean cached) {
+		if (cached) {
+			if (level instanceof ServerLevel serverLevel) {
+				return new CachedFabricBlockInventoryAccess(serverLevel, pos, sideOfPos);
+			}
+			throw new IllegalArgumentException("Cannot obtain cached inventory access on clients");
+		}
+		return FabricBlockInventoryAccess.tryGet(level, pos, sideOfPos);
 	}
 
-	@Override
-	public ItemStack insertToInventory(Level level, BlockPos pos, Direction sideOfPos, ItemStack toInsert, boolean simulate) {
-		if (toInsert.isEmpty()) {
-			//It is valid for Storage#insert implementations to crash when provided empty variants
-			return toInsert;
+	private static class CachedFabricBlockInventoryAccess implements BlockInventoryAccess {
+		private final ServerLevel level;
+		private final BlockPos pos;
+		private final @Nullable Direction side;
+		private final BlockApiCache<Storage<ItemVariant>, @Nullable Direction> cache;
+
+		public CachedFabricBlockInventoryAccess(ServerLevel level, BlockPos pos, @Nullable Direction side) {
+			this.level = level;
+			this.pos = pos;
+			this.side = side;
+			this.cache = BlockApiCache.create(ItemStorage.SIDED, level, pos);
 		}
 
-		var state = level.getBlockState(pos);
-		var be = level.getBlockEntity(pos);
-		var storage = ItemStorage.SIDED.find(level, pos, state, be, sideOfPos);
-		if (storage == null) {
-			return toInsert;
+		@Override
+		public boolean hasInventory() {
+			return cache.find(side) != null;
 		}
 
-		var itemVariant = ItemVariant.of(toInsert);
-		try (Transaction txn = Transaction.openOuter()) {
-			// Truncation to int ok since the value passed in was an int
-			// and that value should only decrease or stay same
-			int inserted;
-			if (state.is(BotaniaTags.Blocks.SINGLE_ITEM_INSERT)) {
-				int alreadyInserted = 0;
-				for (int i = 0; i < toInsert.getCount(); i++) {
-					alreadyInserted += (int) storage.insert(itemVariant, 1L, txn);
-				}
-				inserted = alreadyInserted;
-			} else {
-				inserted = (int) storage.insert(itemVariant, toInsert.getCount(), txn);
-			}
-			if (!simulate) {
-				txn.commit();
-			}
-
-			if (inserted == toInsert.getCount()) {
+		@Override
+		public ItemStack insert(ItemStack stack) {
+			if (stack.isEmpty()) {
 				return ItemStack.EMPTY;
-			} else {
-				var ret = toInsert.copy();
-				ret.setCount(toInsert.getCount() - inserted);
-				return ret;
 			}
+
+			BlockEntity blockEntity = cache.getBlockEntity();
+			BlockState state = blockEntity != null ? blockEntity.getBlockState() : level.getBlockState(pos);
+			Storage<ItemVariant> storage = cache.find(state, side);
+			if (storage == null) {
+				return stack;
+			}
+
+			return insertItemsInternal(stack, storage, state.is(BotaniaTags.Blocks.SINGLE_ITEM_INSERT));
+		}
+
+		@Override
+		public boolean insertEntirely(ItemStack stack) {
+			if (stack.isEmpty()) {
+				return true;
+			}
+
+			BlockEntity blockEntity = cache.getBlockEntity();
+			BlockState state = blockEntity != null ? blockEntity.getBlockState() : level.getBlockState(pos);
+			Storage<ItemVariant> storage = cache.find(state, side);
+			if (storage == null) {
+				return false;
+			}
+
+			return insertItemsEntirelyInternal(stack, storage, state.is(BotaniaTags.Blocks.SINGLE_ITEM_INSERT));
+		}
+	}
+
+	private record FabricBlockInventoryAccess(Storage<ItemVariant> storage, boolean singleItemInsert) implements BlockInventoryAccess {
+
+		public static @Nullable BlockInventoryAccess tryGet(Level level, BlockPos pos, @Nullable Direction side) {
+			BlockState state = level.getBlockState(pos);
+			Storage<ItemVariant> storage = ItemStorage.SIDED.find(level, pos, state, null, side);
+			if (storage == null || !storage.supportsInsertion()) {
+				return null;
+			}
+
+			return new FabricBlockInventoryAccess(storage, state.is(BotaniaTags.Blocks.SINGLE_ITEM_INSERT));
+		}
+
+		@Override
+		public boolean hasInventory() {
+			return storage.supportsInsertion();
+		}
+
+		@Override
+		public ItemStack insert(ItemStack stack) {
+			if (stack.isEmpty()) {
+				return ItemStack.EMPTY;
+			}
+
+			return insertItemsInternal(stack, storage, singleItemInsert);
+		}
+
+		@Override
+		public boolean insertEntirely(ItemStack stack) {
+			if (stack.isEmpty()) {
+				return true;
+			}
+
+			return insertItemsEntirelyInternal(stack, storage, singleItemInsert);
+		}
+
+	}
+
+	private static ItemStack insertItemsInternal(ItemStack stack, Storage<ItemVariant> storage,
+			boolean useSingleItemInsert) {
+		try (Transaction transaction = Transaction.openOuter()) {
+			int inserted = insertItems(storage, stack, transaction, useSingleItemInsert);
+			transaction.commit();
+
+			return inserted == stack.getCount()
+					? ItemStack.EMPTY
+					: stack.copyWithCount(stack.getCount() - inserted);
+		}
+	}
+
+	private static boolean insertItemsEntirelyInternal(ItemStack stack, Storage<ItemVariant> storage,
+			boolean useSingleItemInsert) {
+		try (Transaction transaction = Transaction.openOuter()) {
+			int inserted = insertItems(storage, stack, transaction, useSingleItemInsert);
+
+			if (inserted == stack.getCount()) {
+				transaction.commit();
+				return true;
+			}
+
+			return false;
+		}
+	}
+
+	private static int insertItems(Storage<ItemVariant> storage, ItemStack stack, Transaction transaction,
+			boolean useSingleItemInsert) {
+		ItemVariant itemVariant = ItemVariant.of(stack);
+		int count = stack.getCount();
+		if (useSingleItemInsert) {
+			int alreadyInserted = 0;
+			for (int i = 0; i < count; i++) {
+				alreadyInserted += (int) storage.insert(itemVariant, 1L, transaction);
+			}
+			return alreadyInserted;
+		} else {
+			return (int) storage.insert(itemVariant, count, transaction);
 		}
 	}
 

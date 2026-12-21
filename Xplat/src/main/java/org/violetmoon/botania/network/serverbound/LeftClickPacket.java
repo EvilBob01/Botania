@@ -12,11 +12,11 @@ import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.server.level.ServerPlayer;
 
-import org.violetmoon.botania.common.item.equipment.tool.terrasteel.TerraBladeItem;
-
-import static org.violetmoon.botania.api.BotaniaAPI.botaniaRL;
+import org.violetmoon.botania.common.item.equipment.tool.TerraBladeItem;
 
 import io.netty.buffer.ByteBuf;
+
+import static org.violetmoon.botania.api.BotaniaAPI.botaniaRL;
 
 public class LeftClickPacket implements CustomPacketPayload {
 	public static final LeftClickPacket INSTANCE = new LeftClickPacket();

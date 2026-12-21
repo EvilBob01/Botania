@@ -18,9 +18,10 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
+import org.violetmoon.botania.common.block.entity.BotaniaBlockEntities;
+import org.violetmoon.botania.common.block.entity.StarfieldCreatorBlockEntity;
+
 import org.jetbrains.annotations.Nullable;
-import org.violetmoon.botania.common.block.block_entity.BotaniaBlockEntities;
-import org.violetmoon.botania.common.block.block_entity.StarfieldCreatorBlockEntity;
 
 public class StarfieldCreatorBlock extends BotaniaWaterloggedEntityBlock {
 

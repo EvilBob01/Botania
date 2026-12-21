@@ -10,8 +10,9 @@
 
 package org.violetmoon.botania.common.block;
 
-import it.unimi.dsi.fastutil.objects.Object2IntArrayMap;
-import it.unimi.dsi.fastutil.objects.Object2IntMap;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
 
 import net.minecraft.Util;
 import net.minecraft.core.BlockPos;
@@ -25,13 +26,12 @@ import net.minecraft.world.entity.animal.Sheep;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 
-import org.violetmoon.botania.api.block.EdibleBlockWithEffects;
+import org.violetmoon.botania.api.block.capabilities.EdibleBlockWithEffects;
 import org.violetmoon.botania.client.fx.SparkleParticleData;
 import org.violetmoon.botania.mixin.LivingEntityAccessor;
 
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
+import it.unimi.dsi.fastutil.objects.Object2IntArrayMap;
+import it.unimi.dsi.fastutil.objects.Object2IntMap;
 
 public class BotaniaMutatedGrassBlock extends BotaniaGrassBlock implements EdibleBlockWithEffects {
 

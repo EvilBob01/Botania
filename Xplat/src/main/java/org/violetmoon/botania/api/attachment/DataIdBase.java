@@ -14,10 +14,10 @@ import com.mojang.serialization.Codec;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.Entity;
 
+import org.violetmoon.botania.api.BotaniaAPI;
+
 import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.Nullable;
-import org.violetmoon.botania.api.BotaniaAPI;
-import org.violetmoon.botania.common.internal_caps.BotaniaDataAttachments;
 
 /**
  * Abstract parent class for a Botania data attachment identifier.
@@ -28,7 +28,7 @@ import org.violetmoon.botania.common.internal_caps.BotaniaDataAttachments;
  * @implNote Botania only attaches custom data to entities, like item entities, mobs, or primed TNT. There are two types
  *           of data attachment IDs, one that actually contains some form of data, and another that only serves as a
  *           marker to signify that some binary state is true.
- * @see BotaniaDataAttachments
+ * @see org.violetmoon.botania.common.entity.attachment.BotaniaDataAttachments
  */
 @ApiStatus.NonExtendable
 public abstract class DataIdBase<T> {

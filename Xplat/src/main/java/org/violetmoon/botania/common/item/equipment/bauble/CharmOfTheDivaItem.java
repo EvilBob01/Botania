@@ -8,6 +8,9 @@
  */
 package org.violetmoon.botania.common.item.equipment.bauble;
 
+import java.util.List;
+import java.util.function.Predicate;
+
 import com.mojang.blaze3d.vertex.PoseStack;
 
 import net.minecraft.client.Minecraft;
@@ -17,7 +20,10 @@ import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.TickTask;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.world.entity.*;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.NeutralMob;
+import net.minecraft.world.entity.TamableAnimal;
 import net.minecraft.world.entity.monster.Creeper;
 import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.player.Player;
@@ -28,7 +34,7 @@ import net.minecraft.world.phys.AABB;
 import org.violetmoon.botania.api.mana.ManaItemHandler;
 import org.violetmoon.botania.client.render.AccessoryRenderRegistry;
 import org.violetmoon.botania.client.render.AccessoryRenderer;
-import org.violetmoon.botania.common.block.block_entity.flower.functional.HeiseiDreamBlockEntity;
+import org.violetmoon.botania.common.block.entity.flower.functional.HeiseiDreamBlockEntity;
 import org.violetmoon.botania.common.handler.BotaniaSounds;
 import org.violetmoon.botania.common.handler.EquipmentHandler;
 import org.violetmoon.botania.common.item.BotaniaItems;
@@ -38,9 +44,6 @@ import org.violetmoon.botania.mixin.CreeperAccessor;
 import org.violetmoon.botania.mixin.EntityAccessor;
 import org.violetmoon.botania.network.clientbound.DivaCharmEffectPacket;
 import org.violetmoon.botania.xplat.XplatAbstractions;
-
-import java.util.List;
-import java.util.function.Predicate;
 
 public class CharmOfTheDivaItem extends BaubleItem {
 	public static final int MANA_COST = 250;

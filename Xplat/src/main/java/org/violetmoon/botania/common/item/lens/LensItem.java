@@ -8,6 +8,8 @@
  */
 package org.violetmoon.botania.common.item.lens;
 
+import java.util.List;
+
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.TextColor;
@@ -20,17 +22,22 @@ import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.HitResult;
 
-import org.jetbrains.annotations.Nullable;
-import org.jetbrains.annotations.UnknownNullability;
 import org.violetmoon.botania.api.internal.ManaBurst;
-import org.violetmoon.botania.api.mana.*;
+import org.violetmoon.botania.api.mana.BasicLensItem;
+import org.violetmoon.botania.api.mana.BurstProperties;
+import org.violetmoon.botania.api.mana.CompositableLensItem;
+import org.violetmoon.botania.api.mana.ControlLensItem;
+import org.violetmoon.botania.api.mana.ManaReceiver;
+import org.violetmoon.botania.api.mana.ManaSpreader;
+import org.violetmoon.botania.api.mana.TinyPlanetExempt;
 import org.violetmoon.botania.common.component.BotaniaDataComponents;
 import org.violetmoon.botania.common.helper.DataComponentHelper;
 import org.violetmoon.botania.common.item.BotaniaItems;
 
-import java.util.List;
+import org.jetbrains.annotations.Nullable;
+import org.jetbrains.annotations.UnknownNullability;
 
-public class LensItem extends Item implements ControlLensItem, CompositableLensItem, TinyPlanetExcempt {
+public class LensItem extends Item implements ControlLensItem, CompositableLensItem, TinyPlanetExempt {
 	public static final int PROP_NONE = 0,
 			PROP_POWER = 1,
 			PROP_ORIENTATION = 1 << 1,

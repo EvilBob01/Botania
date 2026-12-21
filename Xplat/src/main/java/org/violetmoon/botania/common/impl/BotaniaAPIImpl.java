@@ -8,6 +8,11 @@
  */
 package org.violetmoon.botania.common.impl;
 
+import java.util.Collections;
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.function.Function;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.DefaultedRegistry;
 import net.minecraft.core.Direction;
@@ -16,17 +21,19 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.Container;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.*;
+import net.minecraft.world.item.ArmorMaterial;
+import net.minecraft.world.item.DyeColor;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Tier;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 
-import org.jetbrains.annotations.Nullable;
 import org.violetmoon.botania.api.BotaniaAPI;
 import org.violetmoon.botania.api.BotaniaRegistries;
 import org.violetmoon.botania.api.attachment.DataIdBase;
-import org.violetmoon.botania.api.block.IslandType;
+import org.violetmoon.botania.api.block.entity.IslandType;
 import org.violetmoon.botania.api.brew.Brew;
 import org.violetmoon.botania.api.capability.BlockApiNoContext;
 import org.violetmoon.botania.api.capability.BlockApiWithContext;
@@ -38,7 +45,7 @@ import org.violetmoon.botania.api.configdata.ConfigDataManager;
 import org.violetmoon.botania.api.corporea.CorporeaNodeDetector;
 import org.violetmoon.botania.api.internal.ManaNetwork;
 import org.violetmoon.botania.client.fx.SparkleParticleData;
-import org.violetmoon.botania.common.block.block_entity.flower.misc.SolegnoliaBlockEntity;
+import org.violetmoon.botania.common.block.entity.flower.misc.SolegnoliaBlockEntity;
 import org.violetmoon.botania.common.config.ConfigDataManagerImpl;
 import org.violetmoon.botania.common.handler.EquipmentHandler;
 import org.violetmoon.botania.common.handler.ManaNetworkHandler;
@@ -49,9 +56,7 @@ import org.violetmoon.botania.common.item.BotaniaItemTiers;
 import org.violetmoon.botania.common.item.relic.RingOfLokiItem;
 import org.violetmoon.botania.xplat.XplatAbstractions;
 
-import java.util.*;
-import java.util.concurrent.ConcurrentHashMap;
-import java.util.function.Function;
+import org.jetbrains.annotations.Nullable;
 
 public class BotaniaAPIImpl implements BotaniaAPI {
 

@@ -9,6 +9,10 @@
 
 package org.violetmoon.botania.test.block;
 
+import java.util.Collection;
+import java.util.Locale;
+import java.util.function.Consumer;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTestGenerator;
@@ -18,16 +22,12 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntity;
 
-import org.violetmoon.botania.api.block.WandBindable;
-import org.violetmoon.botania.api.block_entity.BindableSpecialFlowerBlockEntity;
-import org.violetmoon.botania.api.block_entity.FunctionalFlowerBlockEntity;
-import org.violetmoon.botania.api.block_entity.SpecialFlowerBlockEntity;
+import org.violetmoon.botania.api.block.capabilities.WandBindable;
+import org.violetmoon.botania.api.block.entity.BindableSpecialFlowerBlockEntity;
+import org.violetmoon.botania.api.block.entity.FunctionalFlowerBlockEntity;
+import org.violetmoon.botania.api.block.entity.SpecialFlowerBlockEntity;
 import org.violetmoon.botania.common.block.flower.FloatingSpecialFlowerBlock;
 import org.violetmoon.botania.common.block.flower.SpecialFlowerBlock;
-
-import java.util.Collection;
-import java.util.Locale;
-import java.util.function.Consumer;
 
 /**
  * This test checks simply places each defined special flower and lets it sit for a while.

@@ -8,6 +8,10 @@
  */
 package org.violetmoon.botania.api;
 
+import java.util.Collections;
+import java.util.Map;
+import java.util.function.Function;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.DefaultedRegistry;
 import net.minecraft.core.Direction;
@@ -18,18 +22,17 @@ import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.*;
+import net.minecraft.world.item.ArmorMaterial;
+import net.minecraft.world.item.DyeColor;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Tier;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 
-import org.jetbrains.annotations.Nullable;
-import org.jetbrains.annotations.UnknownNullability;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import org.violetmoon.botania.api.attachment.DataIdBase;
-import org.violetmoon.botania.api.block.IslandType;
+import org.violetmoon.botania.api.block.entity.IslandType;
 import org.violetmoon.botania.api.brew.Brew;
 import org.violetmoon.botania.api.capability.BlockApiNoContext;
 import org.violetmoon.botania.api.capability.BlockApiWithContext;
@@ -42,9 +45,10 @@ import org.violetmoon.botania.api.corporea.CorporeaNodeDetector;
 import org.violetmoon.botania.api.internal.DummyManaNetwork;
 import org.violetmoon.botania.api.internal.ManaNetwork;
 
-import java.util.Collections;
-import java.util.Map;
-import java.util.function.Function;
+import org.jetbrains.annotations.Nullable;
+import org.jetbrains.annotations.UnknownNullability;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 public interface BotaniaAPI {
 	String MODID = "botania";

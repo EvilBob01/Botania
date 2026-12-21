@@ -8,7 +8,8 @@
  */
 package org.violetmoon.botania.common.item.equipment.bauble;
 
-import com.google.common.base.Predicates;
+import java.util.List;
+
 import com.mojang.blaze3d.vertex.PoseStack;
 
 import net.minecraft.client.Minecraft;
@@ -23,13 +24,13 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
 import org.violetmoon.botania.api.internal.ManaBurst;
-import org.violetmoon.botania.api.mana.TinyPlanetExcempt;
+import org.violetmoon.botania.api.mana.TinyPlanetExempt;
 import org.violetmoon.botania.client.render.AccessoryRenderRegistry;
 import org.violetmoon.botania.client.render.AccessoryRenderer;
 import org.violetmoon.botania.common.block.BotaniaBlocks;
 import org.violetmoon.botania.common.proxy.Proxy;
 
-import java.util.List;
+import com.google.common.base.Predicates;
 
 public class TinyPlanetItem extends BaubleItem {
 
@@ -63,7 +64,7 @@ public class TinyPlanetItem extends BaubleItem {
 		for (ThrowableProjectile entity : entities) {
 			ManaBurst burst = (ManaBurst) entity;
 			ItemStack lens = burst.getSourceLens();
-			if (lens != null && lens.getItem() instanceof TinyPlanetExcempt excempt && !excempt.shouldPull(lens)) {
+			if (lens != null && lens.getItem() instanceof TinyPlanetExempt excempt && !excempt.shouldPull(lens)) {
 				continue;
 			}
 

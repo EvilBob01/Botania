@@ -8,6 +8,8 @@
  */
 package org.violetmoon.botania.common.item;
 
+import java.util.List;
+
 import com.mojang.datafixers.util.Pair;
 
 import net.minecraft.ChatFormatting;
@@ -33,15 +35,13 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.EntityBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
 
-import org.violetmoon.botania.api.block.LifeAggregatorCarryable;
+import org.violetmoon.botania.api.block.capabilities.LifeAggregatorCarryable;
 import org.violetmoon.botania.client.fx.SparkleParticleData;
 import org.violetmoon.botania.client.fx.WispParticleData;
 import org.violetmoon.botania.common.advancements.UseItemSuccessTrigger;
 import org.violetmoon.botania.common.component.BotaniaDataComponents;
 import org.violetmoon.botania.common.helper.DataComponentHelper;
 import org.violetmoon.botania.common.helper.PlayerHelper;
-
-import java.util.List;
 
 public class LifeAggregatorItem extends Item {
 

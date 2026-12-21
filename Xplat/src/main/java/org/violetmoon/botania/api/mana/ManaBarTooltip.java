@@ -11,6 +11,8 @@ package org.violetmoon.botania.api.mana;
 import net.minecraft.world.inventory.tooltip.TooltipComponent;
 import net.minecraft.world.item.ItemStack;
 
+import org.violetmoon.botania.api.item.capability.ManaItem;
+
 import org.jetbrains.annotations.Nullable;
 
 /**

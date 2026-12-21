@@ -9,6 +9,9 @@
 
 package org.violetmoon.botania.client;
 
+import java.util.Arrays;
+import java.util.Locale;
+
 import net.minecraft.client.renderer.item.ClampedItemPropertyFunction;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
@@ -20,16 +23,18 @@ import org.violetmoon.botania.api.BotaniaAPI;
 import org.violetmoon.botania.client.core.proxy.ClientProxy;
 import org.violetmoon.botania.common.block.mana.ManaPoolBlock;
 import org.violetmoon.botania.common.component.BotaniaDataComponents;
-import org.violetmoon.botania.common.item.*;
+import org.violetmoon.botania.common.item.BotaniaItems;
+import org.violetmoon.botania.common.item.BottledManaItem;
+import org.violetmoon.botania.common.item.HornItem;
+import org.violetmoon.botania.common.item.LexicaBotaniaItem;
+import org.violetmoon.botania.common.item.LifeAggregatorItem;
+import org.violetmoon.botania.common.item.WandOfTheForestItem;
 import org.violetmoon.botania.common.item.brew.BaseBrewItem;
-import org.violetmoon.botania.common.item.equipment.tool.terrasteel.TerraShattererItem;
-import org.violetmoon.botania.common.item.equipment.tool.terrasteel.TerraTruncatorItem;
+import org.violetmoon.botania.common.item.equipment.tool.TerraShattererItem;
+import org.violetmoon.botania.common.item.equipment.tool.TerraTruncatorItem;
 import org.violetmoon.botania.common.item.relic.FruitOfGrisaiaItem;
 import org.violetmoon.botania.common.item.rod.SkiesRodItem;
 import org.violetmoon.botania.network.TriConsumer;
-
-import java.util.Arrays;
-import java.util.Locale;
 
 import static org.violetmoon.botania.api.BotaniaAPI.botaniaRL;
 
@@ -50,11 +55,14 @@ public final class BotaniaItemProperties {
 		ClampedItemPropertyFunction isVuvuzela = (stack, world, entity, seed) -> stack.getHoverName().getString().toLowerCase(Locale.ROOT).contains("vuvuzela") ? 1 : 0;
 		// same as goat horn:
 		ResourceLocation tootingId = ResourceLocation.withDefaultNamespace("tooting");
-		ClampedItemPropertyFunction isTooting = (stack, level, entity, seed) -> entity != null && entity.isUsingItem() && entity.getUseItem() == stack ? 1 : 0;
+		ClampedItemPropertyFunction isUsingItem = (stack, level, entity, seed) -> entity != null && entity.isUsingItem() && entity.getUseItem() == stack ? 1 : 0;
 		for (HornItem hornItem : Arrays.asList(BotaniaItems.HORN_OF_THE_WILD, BotaniaItems.HORN_OF_THE_CANOPY, BotaniaItems.HORN_OF_THE_COVERING)) {
 			consumer.accept(hornItem, vuvuzelaId, isVuvuzela);
-			consumer.accept(hornItem, tootingId, isTooting);
+			consumer.accept(hornItem, tootingId, isUsingItem);
 		}
+		// similarly for measuring with the Worldshaper's Sextant:
+		ResourceLocation measuringId = ResourceLocation.withDefaultNamespace("measuring");
+		consumer.accept(BotaniaItems.WORLDSHAPERS_SEXTANT, measuringId, isUsingItem);
 
 		consumer.accept(BotaniaItems.LEXICA_BOTANIA, botaniaRL("elven"), (stack, world, living, seed) -> LexicaBotaniaItem.isElven(stack) ? 1 : 0);
 		consumer.accept(BotaniaItems.BISCUIT_OF_TOTALITY, botaniaRL("totalbiscuit"),

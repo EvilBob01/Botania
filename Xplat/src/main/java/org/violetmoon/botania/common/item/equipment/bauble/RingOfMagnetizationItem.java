@@ -8,6 +8,8 @@
  */
 package org.violetmoon.botania.common.item.equipment.bauble;
 
+import java.util.List;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.item.ItemEntity;
@@ -17,8 +19,8 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
 import org.violetmoon.botania.api.BotaniaAPI;
-import org.violetmoon.botania.api.item.Relic;
-import org.violetmoon.botania.api.mana.ManaItem;
+import org.violetmoon.botania.api.item.capability.ManaItem;
+import org.violetmoon.botania.api.item.capability.Relic;
 import org.violetmoon.botania.client.fx.SparkleParticleData;
 import org.violetmoon.botania.common.component.BotaniaDataComponents;
 import org.violetmoon.botania.common.handler.EquipmentHandler;
@@ -27,8 +29,6 @@ import org.violetmoon.botania.common.lib.BotaniaTags;
 import org.violetmoon.botania.mixin.ItemEntityAccessor;
 import org.violetmoon.botania.xplat.BotaniaConfig;
 import org.violetmoon.botania.xplat.XplatAbstractions;
-
-import java.util.List;
 
 public class RingOfMagnetizationItem extends BaubleItem {
 

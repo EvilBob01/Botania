@@ -8,10 +8,9 @@
  */
 package org.violetmoon.botania.common.impl.mana;
 
-import com.google.common.collect.Iterables;
-
-import it.unimi.dsi.fastutil.objects.Object2IntMap;
-import it.unimi.dsi.fastutil.objects.Object2IntOpenHashMap;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
 
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.Container;
@@ -24,10 +23,14 @@ import net.minecraft.world.item.enchantment.Enchantments;
 
 import org.violetmoon.botania.api.BotaniaAPI;
 import org.violetmoon.botania.api.item.ManaProficiencyArmor;
-import org.violetmoon.botania.api.mana.*;
+import org.violetmoon.botania.api.item.capability.ManaItem;
+import org.violetmoon.botania.api.mana.ManaDiscountArmor;
+import org.violetmoon.botania.api.mana.ManaItemHandler;
 import org.violetmoon.botania.xplat.XplatAbstractions;
 
-import java.util.*;
+import com.google.common.collect.Iterables;
+import it.unimi.dsi.fastutil.objects.Object2IntMap;
+import it.unimi.dsi.fastutil.objects.Object2IntOpenHashMap;
 
 public class ManaItemHandlerImpl implements ManaItemHandler {
 	@Override

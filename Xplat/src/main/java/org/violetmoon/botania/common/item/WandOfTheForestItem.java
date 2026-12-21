@@ -8,6 +8,11 @@
  */
 package org.violetmoon.botania.common.item;
 
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.List;
+import java.util.Optional;
+
 import com.mojang.datafixers.util.Pair;
 
 import net.minecraft.ChatFormatting;
@@ -31,18 +36,18 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.*;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.GameMasterBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 
-import org.jetbrains.annotations.Nullable;
-import org.violetmoon.botania.api.block.Bound;
-import org.violetmoon.botania.api.block.WandBindable;
-import org.violetmoon.botania.api.block.Wandable;
-import org.violetmoon.botania.api.item.CoordBoundItem;
+import org.violetmoon.botania.api.block.capabilities.WandBindable;
+import org.violetmoon.botania.api.block.capabilities.Wandable;
+import org.violetmoon.botania.api.block.entity.Bound;
+import org.violetmoon.botania.api.item.capability.CoordBoundItem;
 import org.violetmoon.botania.client.core.proxy.ClientProxy;
 import org.violetmoon.botania.client.fx.SparkleParticleData;
 import org.violetmoon.botania.common.component.BotaniaDataComponents;
@@ -51,10 +56,7 @@ import org.violetmoon.botania.common.helper.DataComponentHelper;
 import org.violetmoon.botania.common.helper.WrenchingHelper;
 import org.violetmoon.botania.common.proxy.Proxy;
 
-import java.util.Arrays;
-import java.util.Collections;
-import java.util.List;
-import java.util.Optional;
+import org.jetbrains.annotations.Nullable;
 
 public class WandOfTheForestItem extends Item implements CustomCreativeTabContents {
 
@@ -113,7 +115,7 @@ public class WandOfTheForestItem extends Item implements CustomCreativeTabConten
 					}
 
 					if (world.isClientSide) {
-						player.playSound(BotaniaSounds.DING, 0.11F, 1F);
+						player.playSound(BotaniaSounds.WAND_DING, 0.11F, 1F);
 					}
 
 					return InteractionResult.SUCCESS;
@@ -192,7 +194,7 @@ public class WandOfTheForestItem extends Item implements CustomCreativeTabConten
 			if (!world.isClientSide) {
 				setBindMode(stack, !getBindMode(stack));
 			} else {
-				player.playSound(BotaniaSounds.DING, 0.1F, 1F);
+				player.playSound(BotaniaSounds.WAND_DING, 0.1F, 1F);
 			}
 		}
 

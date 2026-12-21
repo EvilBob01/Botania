@@ -9,6 +9,11 @@
 
 package org.violetmoon.botania.common.capabilities;
 
+import java.util.List;
+import java.util.function.BiFunction;
+import java.util.function.Function;
+import java.util.function.Predicate;
+
 import com.mojang.datafixers.util.Function3;
 
 import net.minecraft.core.BlockPos;
@@ -20,36 +25,31 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 
-import org.violetmoon.botania.api.block.EdibleBlockWithEffects;
-import org.violetmoon.botania.api.block.ExoflameHeatable;
-import org.violetmoon.botania.api.block.HourglassTrigger;
-import org.violetmoon.botania.api.block.LifeAggregatorCarryable;
-import org.violetmoon.botania.api.block.PhantomInkableBlock;
-import org.violetmoon.botania.api.block.WandBindable;
-import org.violetmoon.botania.api.block.Wandable;
+import org.violetmoon.botania.api.block.capabilities.EdibleBlockWithEffects;
+import org.violetmoon.botania.api.block.capabilities.ExoflameHeatable;
+import org.violetmoon.botania.api.block.capabilities.HourglassTrigger;
+import org.violetmoon.botania.api.block.capabilities.LifeAggregatorCarryable;
+import org.violetmoon.botania.api.block.capabilities.PhantomInkableBlock;
+import org.violetmoon.botania.api.block.capabilities.WandBindable;
+import org.violetmoon.botania.api.block.capabilities.Wandable;
 import org.violetmoon.botania.api.capability.registration.ApiIdRegistration;
 import org.violetmoon.botania.api.capability.registration.ApiProviderRegistration;
 import org.violetmoon.botania.api.capability.registration.BlockRegistrationNoContext;
 import org.violetmoon.botania.api.capability.registration.BlockRegistrationWithContext;
-import org.violetmoon.botania.api.mana.ManaCollisionGhost;
 import org.violetmoon.botania.api.mana.ManaReceiver;
-import org.violetmoon.botania.api.mana.ManaTrigger;
-import org.violetmoon.botania.api.mana.spark.ManaSparkAttachable;
+import org.violetmoon.botania.api.mana.capability.ManaCollisionGhost;
+import org.violetmoon.botania.api.mana.capability.ManaSparkAttachable;
+import org.violetmoon.botania.api.mana.capability.ManaTrigger;
 import org.violetmoon.botania.common.block.BotaniaBlocks;
 import org.violetmoon.botania.common.block.ForceRelayBlock;
 import org.violetmoon.botania.common.block.ManastormChargeTrigger;
-import org.violetmoon.botania.common.block.block_entity.BotaniaBlockEntities;
-import org.violetmoon.botania.common.block.block_entity.ManaEnchanterBlockEntity;
+import org.violetmoon.botania.common.block.entity.BotaniaBlockEntities;
+import org.violetmoon.botania.common.block.entity.ManaEnchanterBlockEntity;
 import org.violetmoon.botania.common.block.mana.DrumBlock;
 import org.violetmoon.botania.common.block.mana.ManaDetectorBlock;
 import org.violetmoon.botania.common.block.mana.ManaVoidBlock;
 import org.violetmoon.botania.common.handler.ExoflameFurnaceHandler;
 import org.violetmoon.botania.common.handler.LifeAggregatorHandler;
-
-import java.util.List;
-import java.util.function.BiFunction;
-import java.util.function.Function;
-import java.util.function.Predicate;
 
 public final class BlockCapabilities {
 

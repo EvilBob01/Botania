@@ -8,6 +8,8 @@
  */
 package org.violetmoon.botania.common.item.relic;
 
+import java.util.List;
+
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
@@ -16,10 +18,8 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
 
-import org.violetmoon.botania.api.item.Relic;
+import org.violetmoon.botania.api.item.capability.Relic;
 import org.violetmoon.botania.common.item.equipment.bauble.BaubleItem;
-
-import java.util.List;
 
 public abstract class RelicBaubleItem extends BaubleItem {
 

@@ -57,8 +57,6 @@
   "botaniamisc.wandMode.binding": "연결: %s",
   "botaniamisc.wandMode.function": "기능모드",
   "botaniamisc.sextantMode.circle": "수평 원형",
-  "botaniamisc.sextantMode.circle_x": "동서 수직 원형",
-  "botaniamisc.sextantMode.circle_z": "남북 수직 원형",
   "botaniamisc.sextantMode.sphere": "구형",
   "botaniamisc.brewOf": "%s의 양조품",
   "botaniamisc.needsCatalysts": "아무리 신호기에 주괴를 넣으려 해도 아무 일도 일어나지 않습니다. 수정탑의 배치가 잘못된 것 같습니다.",
@@ -715,7 +713,6 @@
   "effect.botania.bloodthirst.description": "스폰 조건에 관계없이 64블록 반경 내에 적대적인 몹이 생성될 수 있게 합니다. 공허 효과를 받고 있을 때는 작동하지 않습니다.",
   "effect.botania.clear.description": "긍정적이든 부정적이든 모든 상태 효과를 제거합니다.",
   "effect.botania.emptiness.description": "128블록 반경 내에 몹이 자연적으로 생성되는 것을 막습니다.",
-  "effect.botania.feather_feet.description": "낙하 피해에 변역이 됩니다.",
   "effect.botania.soul_cross.description": "몹을 처치하면 체력을 회복합니다.",
 
   "entity.botania.mana_burst": "마나 버스트",
@@ -2176,7 +2173,6 @@
   "botania.brew.absolution": "면죄",
 
   "effect.botania.soul_cross": "소울 크로스",
-  "effect.botania.feather_feet": "깃털 발",
   "effect.botania.emptiness": "공허",
   "effect.botania.bloodthirst": "피의 열망",
   "effect.botania.allure": "매력",
@@ -3153,6 +3149,8 @@
   "botania.page.brewery16a": "$(item)황금 사과$(0)의 주 효과를 모방한 간단한 양조품입니다. 마시면 $(thing)흡수 IV$(0) 효과를 얻습니다.",
   "botania.page.brewery16b": "감기 걸리겠어",
 
+
+
   "botania.entry.flasks": "양조 플라스크",
   "botania.tagline.flasks": "엔더 정수도 담는 더 큰 양조 용기",
   "botania.page.flasks0": "$(l:alfhomancy/elf_resources)$(item)엘프유리$(0)$(/l)는 $(item)물약병$(0)에 사용되는 일반적인 $(l:mana/pool)$(item)마나유리$(0)$(/l)보다 가공하기 쉬운 재료인 듯합니다. $(l:alfhomancy/elf_resources)$(item)엘프유리$(0)$(/l)로 제작된 $(item)플라스크$(0)는 전형적인 엘프의 $(thing)양조품$(0) 용기이며, $(item)물약병$(0)이 4회를 담는 데 비해 이건 6회를 담을 수 있습니다.",
@@ -3167,8 +3165,6 @@
   "botania.page.complexBrews1b": "96 약초학",
   "botania.page.complexBrews2a": "이 양조품의 효과를 받는 대상은 다른 생명체를 처치할 때마다 체력을 회복합니다.",
   "botania.page.complexBrews2b": "영혼을 교차하지 마",
-  "botania.page.complexBrews3a": "이 양조품의 효과를 받는 대상은 낙하 피해에 완전히 면역이 됩니다.",
-  "botania.page.complexBrews3b": "그리고 난 그걸 마법이라 부르지",
   "botania.page.complexBrews4a": "이 양조품은 마신 사람 주변에 공허의 오라를 시전합니다. 반경 128블록 내에는 몹이 자연적으로 스폰하지 않습니다.",
   "botania.page.complexBrews4b": "수문을 닫아라",
   "botania.page.complexBrews5a": "이 양조품은 마신 사람 주변에 피에 굶주린 오라를 시전합니다. 조명이나 다른 조건과 관계없이 반경 64블록 내에 몹이 스폰합니다. 복용자가 $(item)공허$(0) 효과를 받고 있다면 작동하지 않습니다.",
@@ -4174,7 +4170,7 @@
   "botania.subtitle.blackLotus": "검은 연꽃이 녹아내림",
   "botania.subtitle.dash": "플레이어가 돌진함",
   "botania.subtitle.diceOfFate": "운명의 주사위가 구름",
-  "botania.subtitle.ding": "숲의 지팡이가 소리를 냄",
+  "botania.subtitle.wand_ding": "숲의 지팡이가 소리를 냄",
   "botania.subtitle.divaCharm": "디바의 부적이 메아리침",
   "botania.subtitle.rodOfThePlentifulMantle": "풍요 장막의 지팡이가 울림",
   "botania.subtitle.doit": "당장 해!!",
@@ -4211,6 +4207,7 @@
   "botania.subtitle.manaBlaster": "마나 블래스터가 발사됨",
   "botania.subtitle.manaBlasterCycle": "렌즈 클립이 위잉거림",
   "botania.subtitle.manaBlasterMisfire": "마나 블래스터가 오발됨",
+
   "botania.subtitle.manaPoolCraft": "마나 웅덩이가 주입됨",
   "botania.subtitle.manufactoryHaloConfigure": "공장 광륜이 울림",
   "botania.subtitle.missile": "마법 미사일이 발사됨",
@@ -4228,6 +4225,9 @@
   "botania.subtitle.shulkMeNot": "셜크 미 낫이 쿵쾅거림",
   "botania.subtitle.rodOfTheMoltenCore": "용암 핵의 지팡이가 제련함",
   "botania.subtitle.rodOfTheMoltenCoreSimmer": "용암 핵의 지팡이가 끓어오름",
+
+
+
   "botania.subtitle.spreaderAddLens": "마나 렌즈가 공급기에 부착됨",
   "botania.subtitle.spreaderCover": "공급기가 덮임",
   "botania.subtitle.spreaderFire": "공급기가 발사함",
@@ -4247,7 +4247,13 @@
   "botania.subtitle.unholyCloak": "죄악의 망토가 활성화됨",
   "botania.subtitle.vineBallThrow": "덩굴 공이 날아감",
   "botania.subtitle.virusInfect": "바이러스가 감염시킴",
-  "botania.subtitle.worldSeedTeleport": "세계의 씨앗이 순간이동시킴"
+  "botania.subtitle.worldSeedTeleport": "세계의 씨앗이 순간이동시킴",
 
 
+
+  "_commentUnmatchedBelow": "Keys below this line don't match anything in the English language file:",
+  "effect.botania.feather_feet.description": "낙하 피해에 변역이 됩니다.",
+  "effect.botania.feather_feet": "깃털 발",
+  "botania.page.complexBrews3a": "이 양조품의 효과를 받는 대상은 낙하 피해에 완전히 면역이 됩니다.",
+  "botania.page.complexBrews3b": "그리고 난 그걸 마법이라 부르지"
 }

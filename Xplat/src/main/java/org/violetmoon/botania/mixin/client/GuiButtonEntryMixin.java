@@ -9,27 +9,27 @@
 
 package org.violetmoon.botania.mixin.client;
 
-import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
-import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
-
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 
+import org.violetmoon.botania.client.lib.ResourcesLib;
+import org.violetmoon.botania.client.xplat.ClientXplatAbstractions;
+import org.violetmoon.botania.common.handler.DogEnabler;
+import org.violetmoon.botania.network.serverbound.IndexStringRequestPacket;
+
+import vazkii.patchouli.client.book.BookEntry;
+import vazkii.patchouli.client.book.gui.button.GuiButtonEntry;
+
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-import org.violetmoon.botania.client.lib.ResourcesLib;
-import org.violetmoon.botania.common.handler.DogEnabler;
-import org.violetmoon.botania.network.serverbound.IndexStringRequestPacket;
-import org.violetmoon.botania.xplat.ClientXplatAbstractions;
-
-import vazkii.patchouli.client.book.BookEntry;
-import vazkii.patchouli.client.book.gui.button.GuiButtonEntry;
 
 @Mixin(GuiButtonEntry.class)
 public abstract class GuiButtonEntryMixin extends Button implements DogEnabler {
