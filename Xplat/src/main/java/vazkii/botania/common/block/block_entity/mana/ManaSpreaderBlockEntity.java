@@ -19,6 +19,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.IntArrayTag;
 import net.minecraft.nbt.NbtUtils;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.Mth;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
@@ -56,7 +57,6 @@ import vazkii.botania.common.entity.ManaBurstEntity;
 import vazkii.botania.common.entity.ManaBurstEntity.PositionProperties;
 import vazkii.botania.common.handler.BotaniaSounds;
 import vazkii.botania.common.handler.ManaNetworkHandler;
-import vazkii.botania.common.helper.MathHelper;
 import vazkii.botania.common.item.LexicaBotaniaItem;
 import vazkii.botania.xplat.BotaniaConfig;
 
@@ -112,7 +112,7 @@ public class ManaSpreaderBlockEntity extends ExposedSimpleInventoryBlockEntity
 	private UUID identity = UUID.randomUUID();
 
 	private int mana;
-	public float rotationX, rotationY;
+	private float yRot, xRot;
 
 	private boolean requestsClientUpdate;
 	private boolean hasReceivedInitialPacket;
@@ -137,6 +137,8 @@ public class ManaSpreaderBlockEntity extends ExposedSimpleInventoryBlockEntity
 	@Nullable
 	private List<PositionProperties> lastTentativeBurst;
 	private boolean invalidTentativeBurst;
+
+	private boolean redstoneRecheck = false;
 
 	public ManaSpreaderBlockEntity(BlockPos pos, BlockState state) {
 		super(BotaniaBlockEntities.MANA_SPREADER, pos, state, true);
@@ -169,6 +171,19 @@ public class ManaSpreaderBlockEntity extends ExposedSimpleInventoryBlockEntity
 				BotaniaAPI.instance().getManaNetworkInstance()
 						.fireManaNetworkEvent(self, ManaBlockType.COLLECTOR, ManaNetworkAction.ADD);
 			}
+		}
+
+		if (self.redstoneRecheck) {
+			if (level.hasNeighborSignal(worldPosition)) {
+				level.setBlock(
+						worldPosition,
+						state.setValue(BlockStateProperties.POWERED, true),
+						Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE
+				);
+				state = level.getBlockState(worldPosition);
+			}
+			self.redstoneRecheck = false;
+			level.blockEntityChanged(worldPosition);
 		}
 
 		for (Direction dir : Direction.values()) {
@@ -275,8 +290,8 @@ public class ManaSpreaderBlockEntity extends ExposedSimpleInventoryBlockEntity
 		cmp.putUUID(TAG_UUID, getIdentifier());
 
 		cmp.putInt(TAG_MANA, mana);
-		cmp.putFloat(TAG_ROTATION_X, rotationX);
-		cmp.putFloat(TAG_ROTATION_Y, rotationY);
+		cmp.putFloat(TAG_ROTATION_Y, yRot);
+		cmp.putFloat(TAG_ROTATION_X, xRot);
 		cmp.putBoolean(TAG_REQUEST_UPDATE, requestsClientUpdate);
 		cmp.putBoolean(TAG_CAN_SHOOT_BURST, canShootBurst);
 
@@ -309,8 +324,8 @@ public class ManaSpreaderBlockEntity extends ExposedSimpleInventoryBlockEntity
 		}
 
 		mana = cmp.getInt(TAG_MANA);
-		rotationX = cmp.getFloat(TAG_ROTATION_X);
-		rotationY = cmp.getFloat(TAG_ROTATION_Y);
+		yRot = cmp.getFloat(TAG_ROTATION_Y);
+		xRot = cmp.getFloat(TAG_ROTATION_X);
 		requestsClientUpdate = cmp.getBoolean(TAG_REQUEST_UPDATE);
 
 		inputKey = cmp.getString(TAG_INPUT_KEY);
@@ -340,6 +355,10 @@ public class ManaSpreaderBlockEntity extends ExposedSimpleInventoryBlockEntity
 
 		if (level != null && level.isClientSide()) {
 			hasReceivedInitialPacket = true;
+		}
+
+		if (cmp.contains("redstoneRecheck")) {
+			redstoneRecheck = true;
 		}
 	}
 
@@ -395,14 +414,14 @@ public class ManaSpreaderBlockEntity extends ExposedSimpleInventoryBlockEntity
 					Vec3 relative = new Vec3(-0.5, 0, 0);
 					double angle = Math.acos(clickVector.dot(relative) / (relative.length() * clickVector.length())) * 180D / Math.PI;
 
-					rotationX = (float) angle + 180F;
+					yRot = (float) angle + 180F;
 					if (clickVector.z < 0) {
-						rotationX = 360 - rotationX;
+						yRot = 360 - yRot;
 					}
 				}
 
 				double angle = y * 180;
-				rotationY = -(float) angle;
+				xRot = -(float) angle;
 
 				setChanged();
 				requestsClientUpdate = true;
@@ -493,7 +512,7 @@ public class ManaSpreaderBlockEntity extends ExposedSimpleInventoryBlockEntity
 		}
 
 		if (getCurrentMana() >= props.maxMana || fake) {
-			ManaBurstEntity burst = new ManaBurstEntity(getLevel(), getBlockPos(), getRotationX(), getRotationY(), fake);
+			ManaBurstEntity burst = new ManaBurstEntity(getLevel(), getBlockPos(), getYRot(), getXRot(), fake);
 			burst.setSourceLens(lens);
 
 			if (mapmakerOverride) {
@@ -630,33 +649,33 @@ public class ManaSpreaderBlockEntity extends ExposedSimpleInventoryBlockEntity
 
 	@Override
 	public boolean bindTo(Player player, ItemStack wand, BlockPos pos, Direction side) {
-		VoxelShape shape = player.level().getBlockState(pos).getShape(player.level(), pos);
-		AABB axis = shape.isEmpty() ? new AABB(pos) : shape.bounds().move(pos);
-
 		Vec3 thisVec = Vec3.atCenterOf(getBlockPos());
-		Vec3 blockVec = new Vec3(axis.minX + (axis.maxX - axis.minX) / 2, axis.minY + (axis.maxY - axis.minY) / 2, axis.minZ + (axis.maxZ - axis.minZ) / 2);
+		Vec3 blockVec = getBlockCenter(pos, player.level());
 
-		Vec3 diffVec = blockVec.subtract(thisVec);
-		Vec3 diffVec2D = new Vec3(diffVec.x, diffVec.z, 0);
-		Vec3 rotVec = new Vec3(0, 1, 0);
-		double angle = MathHelper.angleBetween(rotVec, diffVec2D) / Math.PI * 180.0;
+		// [VanillaCopy] LookControl::getXRotD() and getYRotD()
+		double xd = blockVec.x - thisVec.x;
+		double yd = blockVec.y - thisVec.y;
+		double zd = blockVec.z - thisVec.z;
+		double sd = Math.sqrt(xd * xd + zd * zd);
 
-		if (blockVec.x < thisVec.x) {
-			angle = -angle;
-		}
+		yRot = (float) (Mth.atan2(zd, xd) * 180 / Math.PI) - 90;
+		xRot = (float) -(Mth.atan2(yd, sd) * 180 / Math.PI);
 
-		rotationX = (float) angle + 90;
-
-		rotVec = new Vec3(diffVec.x, 0, diffVec.z);
-		angle = MathHelper.angleBetween(diffVec, rotVec) * 180F / Math.PI;
-		if (blockVec.y < thisVec.y) {
-			angle = -angle;
-		}
-		rotationY = (float) angle;
-
-		setChanged();
+		markForPersisting();
 		markForImmediateSync();
+		checkForReceiver();
 		return true;
+	}
+
+	private static Vec3 getBlockCenter(BlockPos pos, Level level) {
+		VoxelShape shape = level.getBlockState(pos).getShape(level, pos);
+		if (shape.isEmpty()) {
+			return pos.getCenter();
+		}
+		return new Vec3(
+				pos.getX() + (shape.min(Direction.Axis.X) + shape.max(Direction.Axis.X)) / 2,
+				pos.getY() + (shape.min(Direction.Axis.Y) + shape.max(Direction.Axis.Y)) / 2,
+				pos.getZ() + (shape.min(Direction.Axis.Z) + shape.max(Direction.Axis.Z)) / 2);
 	}
 
 	@Override
@@ -680,49 +699,56 @@ public class ManaSpreaderBlockEntity extends ExposedSimpleInventoryBlockEntity
 	}
 
 	@Override
-	public float getRotationX() {
-		return rotationX;
+	public float getYRot() {
+		return yRot;
 	}
 
 	@Override
-	public float getRotationY() {
-		return rotationY;
+	public float getXRot() {
+		return xRot;
 	}
 
 	@Override
-	public void setRotationX(float rot) {
-		rotationX = rot;
+	public void setYRot(float rot) {
+		yRot = rot;
 	}
 
 	@Override
-	public void setRotationY(float rot) {
-		rotationY = rot;
+	public void setXRot(float rot) {
+		xRot = rot;
+	}
+
+	public void addYRot(float angle) {
+		yRot += angle;
+		if (yRot >= 360) {
+			yRot -= 360;
+		} else if (yRot < 0) {
+			yRot += 360;
+		}
+		if (!level.isClientSide()) {
+			checkForReceiver();
+		}
 	}
 
 	public void rotate(Rotation rotation) {
 		switch (rotation) {
-			case CLOCKWISE_90 -> rotationX += 270F;
-			case CLOCKWISE_180 -> rotationX += 180F;
-			case COUNTERCLOCKWISE_90 -> rotationX += 90F;
+			case CLOCKWISE_90 -> addYRot(270);
+			case CLOCKWISE_180 -> addYRot(180);
+			case COUNTERCLOCKWISE_90 -> addYRot(90);
 			case NONE -> {
 			}
-		}
-
-		if (rotationX >= 360F) {
-			rotationX -= 360F;
 		}
 	}
 
 	public void mirror(Mirror mirror) {
 		switch (mirror) {
-			case LEFT_RIGHT -> rotationX = 360F - rotationX;
-			case FRONT_BACK -> rotationX = 180F - rotationX;
+			case LEFT_RIGHT -> yRot = 360 - yRot;
+			case FRONT_BACK -> yRot = 180 - yRot;
 			case NONE -> {
 			}
 		}
-
-		if (rotationX < 0F) {
-			rotationX += 360F;
+		if (!level.isClientSide()) {
+			checkForReceiver();
 		}
 	}
 

@@ -1372,9 +1372,9 @@ public final class BotaniaBlocks {
 			color -> new ManaPoolBlock(ManaPoolBlock.MAX_MANA, true, false,
 					ManaPoolBlock.NORMAL_SHAPE_VARIANT, color, BlockBehaviour.Properties.ofFullCopy(LIVINGROCK)));
 	public static final Block ALCHEMY_CATALYST = make(LibBlockNames.ALCHEMY_CATALYST,
-			new AlchemyCatalystBlock(BlockBehaviour.Properties.ofFullCopy(LIVINGROCK)));
+			new Block(BlockBehaviour.Properties.ofFullCopy(LIVINGROCK)));
 	public static final Block CONJURATION_CATALYST = make(LibBlockNames.CONJURATION_CATALYST,
-			new ConjurationCatalystBlock(BlockBehaviour.Properties.ofFullCopy(LIVINGROCK)));
+			new Block(BlockBehaviour.Properties.ofFullCopy(LIVINGROCK)));
 
 	// resource blocks
 	public static final Block MANASTEEL_BLOCK = make(LibBlockNames.MANASTEEL_BLOCK,
@@ -1506,7 +1506,7 @@ public final class BotaniaBlocks {
 	public static final Block SPARK_TINKERER = make(LibBlockNames.SPARK_TINKERER,
 			new SparkTinkererBlock(BlockBehaviour.Properties.ofFullCopy(LIVINGROCK)));
 	public static final Block MANASTORM_CHARGE = make(LibBlockNames.MANASTORM_CHARGE,
-			new ManastormChargeBlock(BlockBehaviour.Properties.ofFullCopy(LIVINGWOOD)
+			new Block(BlockBehaviour.Properties.ofFullCopy(LIVINGWOOD)
 					.strength(12)));
 	public static final Block MANATIDE_BELLOWS = make(LibBlockNames.MANATIDE_BELLOWS,
 			new BellowsBlock(BlockBehaviour.Properties.ofFullCopy(LIVINGWOOD)));
@@ -1639,7 +1639,7 @@ public final class BotaniaBlocks {
 					.air()
 					.randomTicks()));
 	public static final Block LIVING_ROOT = make(LibBlockNames.LIVING_ROOTS,
-			new LivingRootBlock(BlockBehaviour.Properties.of()
+			new Block(BlockBehaviour.Properties.of()
 					.strength(1.2F)
 					.sound(SoundType.WOOD)));
 	public static final Block FEL_PUMPKIN = make(LibBlockNames.FEL_PUMPKIN,
@@ -2735,10 +2735,10 @@ public final class BotaniaBlocks {
 		r.accept(new BlockItem(PATTERN_FRAMED_DREAMWOOD, props), BuiltInRegistries.BLOCK.getKey(
 				PATTERN_FRAMED_DREAMWOOD));
 
-		r.accept(new BlockItem(MANA_SPREADER, props), BuiltInRegistries.BLOCK.getKey(MANA_SPREADER));
-		r.accept(new BlockItem(PULSE_MANA_SPREADER, props), BuiltInRegistries.BLOCK.getKey(PULSE_MANA_SPREADER));
-		r.accept(new BlockItem(ELVEN_MANA_SPREADER, props), BuiltInRegistries.BLOCK.getKey(ELVEN_MANA_SPREADER));
-		r.accept(new BlockItem(GAIA_MANA_SPREADER, rareProps), BuiltInRegistries.BLOCK.getKey(GAIA_MANA_SPREADER));
+		registerBlockItemWithColoredVariants(r, MANA_SPREADER, props, LibBlockNames.COVERED_INFIX);
+		registerBlockItemWithColoredVariants(r, PULSE_MANA_SPREADER, props, LibBlockNames.COVERED_INFIX);
+		registerBlockItemWithColoredVariants(r, ELVEN_MANA_SPREADER, props, LibBlockNames.COVERED_INFIX);
+		registerBlockItemWithColoredVariants(r, GAIA_MANA_SPREADER, rareProps, LibBlockNames.COVERED_INFIX);
 		registerBlockItemWithColoredVariants(r, MANA_POOL, props);
 		registerBlockItemWithColoredVariants(r, CREATIVE_MANA_POOL, epicProps);
 		registerBlockItemWithColoredVariants(r, DILUTED_MANA_POOL, props);
