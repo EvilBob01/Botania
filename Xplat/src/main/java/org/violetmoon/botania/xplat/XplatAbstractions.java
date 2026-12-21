@@ -49,6 +49,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.AbstractFurnaceBlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockSetType;
 import net.minecraft.world.level.block.state.properties.RailShape;
@@ -103,9 +104,9 @@ public interface XplatAbstractions {
 
 	// capability API lookup helper methods
 	@Nullable
-	<A> A findBlockApi(BlockApiNoContext<A> id, Level level, BlockPos pos, @Nullable BlockState state, @Nullable BlockEntity blockEntity);
+	<A> A findBlockApi(BlockApiNoContext<A> id, Level level, BlockPos pos, @Nullable BlockState state, @Nullable BlockEntity entity);
 	@Nullable
-	<A, C> A findBlockApi(BlockApiWithContext<A, C> id, Level level, BlockPos pos, @Nullable BlockState state, @Nullable BlockEntity blockEntity, @Nullable C context);
+	<A, C> A findBlockApi(BlockApiWithContext<A, C> id, Level level, BlockPos pos, @Nullable BlockState state, @Nullable BlockEntity entity, @Nullable C context);
 	<A> CachedBlockApi<A> createBlockApiCache(BlockApiNoContext<A> id, ServerLevel level, BlockPos pos);
 	<A, C> CachedBlockApi<A> createBlockApiCache(BlockApiWithContext<A, C> id, ServerLevel level, BlockPos pos, @Nullable C context);
 	<A, C> CachedBlockApi<A> createBlockApiCacheOptionalContext(BlockApiWithContext<A, C> id, ServerLevel level, BlockPos pos, C context);
@@ -183,9 +184,7 @@ public interface XplatAbstractions {
 	boolean requiresCustomTesting(Ingredient ingredient);
 	boolean matchesWithCustomTestIngredients(List<ItemStack> nonEmptyStacks, List<Ingredient> ingredients);
 
-	// Red string container
-	boolean isRedStringContainerTarget(Level level, BlockPos pos);
-	RedStringContainerBlockEntity newRedStringContainer(BlockPos pos, BlockState state);
+	RedStringContainerBlockEntity<?> newRedStringContainer(BlockEntityType<?> type, BlockPos pos, BlockState state);
 
 	BlockSetType registerBlockSetType(
 			String name,

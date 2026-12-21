@@ -103,7 +103,9 @@ import org.violetmoon.botania.common.PlayerAccess;
 import org.violetmoon.botania.common.advancements.BotaniaCriteriaTriggers;
 import org.violetmoon.botania.common.block.BotaniaBlockFlammability;
 import org.violetmoon.botania.common.block.BotaniaBlocks;
+import org.violetmoon.botania.common.block.capabilities.FurnaceExoflameHeatable;
 import org.violetmoon.botania.common.block.entity.BotaniaBlockEntities;
+import org.violetmoon.botania.common.block.entity.CraftyCrateBlockEntity;
 import org.violetmoon.botania.common.block.entity.EnderOverseerBlockEntity;
 import org.violetmoon.botania.common.block.entity.corporea.CorporeaIndexBlockEntity;
 import org.violetmoon.botania.common.block.entity.flower.BotaniaIslandTypes;
@@ -161,7 +163,7 @@ import org.violetmoon.botania.common.world.BotaniaFeatures;
 import org.violetmoon.botania.common.world.SkyblockChunkGenerator;
 import org.violetmoon.botania.common.world.SkyblockWorldEvents;
 import org.violetmoon.botania.neoforge.attachments.NeoForgeEntityAttachments;
-import org.violetmoon.botania.neoforge.block.capabilities.RedStringContainerCapProvider;
+import org.violetmoon.botania.neoforge.block.entity.NeoForgeRedStringContainerBlockEntity;
 import org.violetmoon.botania.neoforge.integration.InventorySorterIntegration;
 import org.violetmoon.botania.neoforge.integration.corporea.NeoForgeCapCorporeaNodeDetector;
 import org.violetmoon.botania.neoforge.integration.curios.CurioIntegration;
@@ -213,7 +215,8 @@ public class NeoForgeCommonInitializer {
 		OrechidManager.registerListener();
 		BotaniaRecipeIngredientsCache.registerListener();
 		ConfigDataManagerImpl.registerListener();
-		org.violetmoon.botania.common.block.entity.CraftyCrateBlockEntity.registerListener();
+		CraftyCrateBlockEntity.registerListener();
+		FurnaceExoflameHeatable.registerListener();
 		CorporeaNodeDetectors.register(new NeoForgeCapCorporeaNodeDetector());
 	}
 
@@ -506,7 +509,8 @@ public class NeoForgeCommonInitializer {
 
 		Stream.of(BotaniaBlockEntities.RED_STRINGED_CONTAINER, BotaniaBlockEntities.RED_STRINGED_DISPENSER)
 				.forEach(blockEntityType -> e.registerBlockEntity(
-						Capabilities.ItemHandler.BLOCK, blockEntityType, new RedStringContainerCapProvider()));
+						Capabilities.ItemHandler.BLOCK, blockEntityType,
+						NeoForgeRedStringContainerBlockEntity::getItemHandler));
 
 		// apparently NeoForge needs a hint that these have automation-accessible storage
 		Stream.of(

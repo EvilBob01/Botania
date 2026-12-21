@@ -55,6 +55,7 @@ import net.minecraft.world.level.block.BaseRailBlock;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.AbstractFurnaceBlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockSetType;
 import net.minecraft.world.level.block.state.properties.RailShape;
@@ -113,6 +114,7 @@ import org.violetmoon.botania.common.handler.EquipmentHandler;
 import org.violetmoon.botania.common.lib.BotaniaTags;
 import org.violetmoon.botania.integration.speedrunigt.BotaniaSpeedrunCategories;
 import org.violetmoon.botania.neoforge.attachments.NeoForgeEntityAttachments;
+import org.violetmoon.botania.neoforge.block.entity.NeoForgeRedStringContainerBlockEntity;
 import org.violetmoon.botania.neoforge.integration.curios.CurioIntegration;
 import org.violetmoon.botania.neoforge.mixin.AbstractFurnaceBlockEntityNeoForgeAccessor;
 import org.violetmoon.botania.xplat.BlockInventoryAccess;
@@ -174,7 +176,7 @@ public class NeoForgeXplatImpl implements XplatAbstractions {
 		@SuppressWarnings("DataFlowIssue")
 		BlockCapabilityCache<A, Void> capabilityCache = BlockCapabilityCache.create(
 				BotaniaNeoForgeCapabilities.getBlockApiLookupById(id), level, pos, null);
-		return state -> capabilityCache.getCapability();
+		return new NeoForgeCachedBlockApi<>(capabilityCache);
 	}
 
 	@Override
@@ -182,7 +184,7 @@ public class NeoForgeXplatImpl implements XplatAbstractions {
 			@UnknownNullability C context) {
 		BlockCapabilityCache<A, C> capabilityCache = BlockCapabilityCache.create(
 				BotaniaNeoForgeCapabilities.getBlockApiLookupById(id), level, pos, context);
-		return state -> capabilityCache.getCapability();
+		return new NeoForgeCachedBlockApi<>(capabilityCache);
 	}
 
 	@Override
@@ -193,10 +195,36 @@ public class NeoForgeXplatImpl implements XplatAbstractions {
 		@SuppressWarnings("DataFlowIssue")
 		BlockCapabilityCache<A, C> cacheWithoutContext = BlockCapabilityCache.create(
 				BotaniaNeoForgeCapabilities.getBlockApiLookupById(id), level, pos, null);
-		return state -> {
-			A api = cacheWithContext.getCapability();
-			return api != null ? api : cacheWithoutContext.getCapability();
+		return new NeoForgeCachedBlockApi<>(cacheWithContext) {
+			@Override
+			public @Nullable A find(@Nullable BlockState state) {
+				A api = super.find(state);
+				return api != null ? api : cacheWithoutContext.getCapability();
+			}
 		};
+	}
+
+	private static class NeoForgeCachedBlockApi<A> implements CachedBlockApi<A> {
+		private final BlockCapabilityCache<A, ?> blockCapabilityCache;
+
+		private NeoForgeCachedBlockApi(BlockCapabilityCache<A, ?> blockCapabilityCache) {
+			this.blockCapabilityCache = blockCapabilityCache;
+		}
+
+		@Override
+		public BlockPos getPos() {
+			return blockCapabilityCache.pos();
+		}
+
+		@Override
+		public ServerLevel getLevel() {
+			return blockCapabilityCache.level();
+		}
+
+		@Override
+		public @Nullable A find(@Nullable BlockState state) {
+			return blockCapabilityCache.getCapability();
+		}
 	}
 
 	@Override
@@ -633,20 +661,8 @@ public class NeoForgeXplatImpl implements XplatAbstractions {
 	}
 
 	@Override
-	public boolean isRedStringContainerTarget(Level level, BlockPos pos) {
-		BlockState state = level.getBlockState(pos);
-		BlockEntity be = state.hasBlockEntity() ? level.getBlockEntity(pos) : null;
-		for (Direction dir : Direction.values()) {
-			if (level.getCapability(Capabilities.ItemHandler.BLOCK, pos, state, be, dir) != null) {
-				return true;
-			}
-		}
-		return level.getCapability(Capabilities.ItemHandler.BLOCK, pos, state, be, null) != null;
-	}
-
-	@Override
-	public RedStringContainerBlockEntity newRedStringContainer(BlockPos pos, BlockState state) {
-		return new RedStringContainerBlockEntity(pos, state);
+	public RedStringContainerBlockEntity<?> newRedStringContainer(BlockEntityType<?> type, BlockPos pos, BlockState state) {
+		return new NeoForgeRedStringContainerBlockEntity(type, pos, state);
 	}
 
 	@Override

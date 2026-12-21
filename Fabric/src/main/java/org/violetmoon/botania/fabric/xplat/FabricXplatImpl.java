@@ -60,6 +60,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.AbstractFurnaceBlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockSetType;
 import net.minecraft.world.level.block.state.properties.RailShape;
@@ -188,7 +189,12 @@ public class FabricXplatImpl implements XplatAbstractions {
 	public <A> CachedBlockApi<A> createBlockApiCache(BlockApiNoContext<A> id, ServerLevel level, BlockPos pos) {
 		BlockApiCache<A, Unit> apiCache = BlockApiCache.create(
 				BotaniaFabricCapabilities.getBlockApiLookupById(id), level, pos);
-		return state -> apiCache.find(state, Unit.INSTANCE);
+		return new FabricCachedBlockApi<>(apiCache) {
+			@Override
+			public @Nullable A find(@Nullable BlockState state) {
+				return apiCache.find(state, Unit.INSTANCE);
+			}
+		};
 	}
 
 	@Override
@@ -196,7 +202,12 @@ public class FabricXplatImpl implements XplatAbstractions {
 			@UnknownNullability C context) {
 		BlockApiCache<A, C> apiCache = BlockApiCache.create(
 				BotaniaFabricCapabilities.getBlockApiLookupById(id), level, pos);
-		return state -> apiCache.find(state, context);
+		return new FabricCachedBlockApi<>(apiCache) {
+			@Override
+			public @Nullable A find(@Nullable BlockState state) {
+				return apiCache.find(state, context);
+			}
+		};
 	}
 
 	@Override
@@ -205,10 +216,31 @@ public class FabricXplatImpl implements XplatAbstractions {
 			BlockPos pos, C context) {
 		BlockApiCache<A, C> apiCache = BlockApiCache.create(
 				BotaniaFabricCapabilities.getBlockApiLookupById(id), level, pos);
-		return state -> {
-			A api = apiCache.find(state, context);
-			return api != null ? api : apiCache.find(state, null);
+		return new FabricCachedBlockApi<>(apiCache) {
+			@Override
+			public @Nullable A find(@Nullable BlockState state) {
+				A api = apiCache.find(state, context);
+				return api != null ? api : apiCache.find(state, null);
+			}
 		};
+	}
+
+	private static abstract class FabricCachedBlockApi<A> implements CachedBlockApi<A> {
+		private final BlockApiCache<A, ?> apiCache;
+
+		protected FabricCachedBlockApi(BlockApiCache<A, ?> apiCache) {
+			this.apiCache = apiCache;
+		}
+
+		@Override
+		public BlockPos getPos() {
+			return apiCache.getPos();
+		}
+
+		@Override
+		public ServerLevel getLevel() {
+			return apiCache.getWorld();
+		}
 	}
 
 	@Override
@@ -678,23 +710,8 @@ public class FabricXplatImpl implements XplatAbstractions {
 	}
 
 	@Override
-	public boolean isRedStringContainerTarget(Level level, BlockPos pos) {
-		if (level.isClientSide()) {
-			return false;
-		}
-		BlockState state = level.getBlockState(pos);
-		BlockEntity be = state.hasBlockEntity() ? level.getBlockEntity(pos) : null;
-		for (Direction value : Direction.values()) {
-			if (ItemStorage.SIDED.find(level, pos, state, be, value) != null) {
-				return true;
-			}
-		}
-		return ItemStorage.SIDED.find(level, pos, state, be, null) != null;
-	}
-
-	@Override
-	public RedStringContainerBlockEntity newRedStringContainer(BlockPos pos, BlockState state) {
-		return new FabricRedStringContainerBlockEntity(pos, state);
+	public RedStringContainerBlockEntity<?> newRedStringContainer(BlockEntityType<?> type, BlockPos pos, BlockState state) {
+		return new FabricRedStringContainerBlockEntity(type, pos, state);
 	}
 
 	@Override
