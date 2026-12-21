@@ -21,6 +21,7 @@ import net.minecraft.core.Position;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.NbtUtils;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
@@ -52,6 +53,7 @@ import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.FloatGoal;
 import net.minecraft.world.entity.ai.goal.LookAtPlayerGoal;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.monster.PatrollingMonster;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -63,8 +65,10 @@ import net.minecraft.world.level.block.entity.BeaconBlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.gameevent.GameEvent;
-import net.minecraft.world.level.storage.loot.BuiltInLootTables;
+import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.level.storage.loot.LootTable;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.scores.Team;
 
@@ -89,7 +93,6 @@ import vazkii.botania.common.loot.BotaniaLootTables;
 import vazkii.botania.common.proxy.Proxy;
 import vazkii.botania.integration.speedrunigt.BotaniaSpeedrunCategories;
 import vazkii.botania.mixin.BeaconBlockEntityAccessor;
-import vazkii.botania.mixin.MobAccessor;
 import vazkii.botania.network.clientbound.ArenaIndicatorEffectPacket;
 import vazkii.botania.xplat.XplatAbstractions;
 import vazkii.patchouli.api.IMultiblock;
@@ -171,18 +174,15 @@ public class GaiaGuardianEntity extends Mob {
 
 	private static final String TAG_INVUL_TIME = "invulTime";
 	private static final String TAG_AGGRO = "aggro";
-	private static final String TAG_SOURCE_X = "sourceX";
-	private static final String TAG_SOURCE_Y = "sourceY";
-	private static final String TAG_SOURCE_Z = "sourceZ";
+	private static final String TAG_SOURCE = "source";
 	private static final String TAG_MOB_SPAWN_TICKS = "mobSpawnTicks";
 	private static final String TAG_HARD_MODE = "hardMode";
 	private static final String TAG_PLAYER_COUNT = "playerCount";
 
 	private static final EntityDataAccessor<Integer> DATA_INVUL_TIME = SynchedEntityData.defineId(GaiaGuardianEntity.class, EntityDataSerializers.INT);
-	private static final EntityDataAccessor<Long> DATA_SOURCE_POS = SynchedEntityData.defineId(GaiaGuardianEntity.class, EntityDataSerializers.LONG);
+	private static final EntityDataAccessor<BlockPos> DATA_SOURCE_POS = SynchedEntityData.defineId(GaiaGuardianEntity.class, EntityDataSerializers.BLOCK_POS);
 	private static final EntityDataAccessor<Integer> DATA_INITIAL_PLAYER_COUNT = SynchedEntityData.defineId(GaiaGuardianEntity.class, EntityDataSerializers.INT);
-	private static final EntityDataAccessor<Long> DATA_BOSS_INFO_UUID_LOWER = SynchedEntityData.defineId(GaiaGuardianEntity.class, EntityDataSerializers.LONG);
-	private static final EntityDataAccessor<Long> DATA_BOSS_INFO_UUID_UPPER = SynchedEntityData.defineId(GaiaGuardianEntity.class, EntityDataSerializers.LONG);
+	private static final EntityDataAccessor<Optional<UUID>> DATA_BOSS_INFO_UUID = SynchedEntityData.defineId(GaiaGuardianEntity.class, EntityDataSerializers.OPTIONAL_UUID);
 
 	private static final int PYLON_OFFSET = 4;
 	private static final List<BlockPos> PYLON_OFFSETS = ImmutableList.of(
@@ -231,8 +231,7 @@ public class GaiaGuardianEntity extends Mob {
 	public GaiaGuardianEntity(EntityType<GaiaGuardianEntity> type, Level world) {
 		super(type, world);
 		xpReward = 825;
-		entityData.set(DATA_BOSS_INFO_UUID_LOWER, bossInfoUUID.getLeastSignificantBits());
-		entityData.set(DATA_BOSS_INFO_UUID_UPPER, bossInfoUUID.getMostSignificantBits());
+		entityData.set(DATA_BOSS_INFO_UUID, Optional.of(bossInfoUUID));
 		if (world.isClientSide) {
 			Proxy.INSTANCE.addBoss(this);
 		}
@@ -467,10 +466,9 @@ public class GaiaGuardianEntity extends Mob {
 	protected void defineSynchedData(SynchedEntityData.Builder builder) {
 		super.defineSynchedData(builder);
 		builder.define(DATA_INVUL_TIME, 0);
-		builder.define(DATA_SOURCE_POS, 0L);
+		builder.define(DATA_SOURCE_POS, Bound.UNBOUND_POS);
 		builder.define(DATA_INITIAL_PLAYER_COUNT, 0);
-		builder.define(DATA_BOSS_INFO_UUID_LOWER, 0L);
-		builder.define(DATA_BOSS_INFO_UUID_UPPER, 0L);
+		builder.define(DATA_BOSS_INFO_UUID, Optional.empty());
 	}
 
 	public int getInvulTime() {
@@ -487,7 +485,7 @@ public class GaiaGuardianEntity extends Mob {
 
 	private void setSource(BlockPos source) {
 		this.source = source;
-		entityData.set(DATA_SOURCE_POS, source.asLong());
+		entityData.set(DATA_SOURCE_POS, source);
 	}
 
 	@Override
@@ -497,9 +495,7 @@ public class GaiaGuardianEntity extends Mob {
 		cmp.putBoolean(TAG_AGGRO, aggro);
 		cmp.putInt(TAG_MOB_SPAWN_TICKS, mobSpawnTicks);
 
-		cmp.putInt(TAG_SOURCE_X, source.getX());
-		cmp.putInt(TAG_SOURCE_Y, source.getY());
-		cmp.putInt(TAG_SOURCE_Z, source.getZ());
+		cmp.put(TAG_SOURCE, NbtUtils.writeBlockPos(source));
 
 		cmp.putBoolean(TAG_HARD_MODE, hardMode);
 		cmp.putInt(TAG_PLAYER_COUNT, getInitialPlayerCount());
@@ -512,10 +508,7 @@ public class GaiaGuardianEntity extends Mob {
 		aggro = cmp.getBoolean(TAG_AGGRO);
 		mobSpawnTicks = cmp.getInt(TAG_MOB_SPAWN_TICKS);
 
-		int x = cmp.getInt(TAG_SOURCE_X);
-		int y = cmp.getInt(TAG_SOURCE_Y);
-		int z = cmp.getInt(TAG_SOURCE_Z);
-		setSource(new BlockPos(x, y, z));
+		setSource(NbtUtils.readBlockPos(cmp, TAG_SOURCE).orElse(Bound.UNBOUND_POS));
 
 		setHardMode(cmp.getBoolean(TAG_HARD_MODE));
 		setInitialPlayerCount(cmp.contains(TAG_PLAYER_COUNT) ? cmp.getInt(TAG_PLAYER_COUNT) : 1);
@@ -644,25 +637,18 @@ public class GaiaGuardianEntity extends Mob {
 	}
 
 	@Override
-	public ResourceKey<LootTable> getDefaultLootTable() {
-		if (mobSpawnTicks > 0) {
-			return BuiltInLootTables.EMPTY;
-		}
-		return super.getDefaultLootTable();
-	}
-
-	@Override
-	protected void dropFromLootTable(DamageSource source, boolean wasRecentlyHit) {
+	protected void dropCustomDeathLoot(ServerLevel level, DamageSource source, boolean wasRecentlyHit) {
 		// Save true killer, they get extra loot
 		if (wasRecentlyHit && isTruePlayer(source.getEntity())) {
 			trueKiller = (Player) source.getEntity();
 		}
 
-		// potential head drop
-		super.dropFromLootTable(source, wasRecentlyHit);
+		// shouldn't actually do anything, but call it anyway:
+		super.dropCustomDeathLoot(level, source, wasRecentlyHit);
 
 		ResourceKey<LootTable> playerLoot = getConfigData(GaiaFightConfiguration::getRewardLootTableKey)
 				.orElse(BotaniaLootTables.GAIA_GUARDIAN_REWARD);
+		LootTable table = level.getServer().reloadableRegistries().getLootTable(playerLoot);
 		// Generate loot table for every single attacking player
 		for (UUID u : playersWhoAttacked) {
 			Player player = level().getPlayerByUUID(u);
@@ -670,16 +656,26 @@ public class GaiaGuardianEntity extends Mob {
 				continue;
 			}
 
-			Player saveLastAttacker = lastHurtByPlayer;
-			Vec3 savePos = position();
+			LootParams.Builder builder = new LootParams.Builder(level)
+					.withParameter(LootContextParams.THIS_ENTITY, this)
+					.withParameter(LootContextParams.ORIGIN, position())
+					.withParameter(LootContextParams.DAMAGE_SOURCE, source)
+					.withOptionalParameter(LootContextParams.ATTACKING_ENTITY, source.getEntity())
+					.withOptionalParameter(LootContextParams.DIRECT_ATTACKING_ENTITY, source.getDirectEntity())
+					// pretend that player did the final hit
+					.withParameter(LootContextParams.LAST_DAMAGE_PLAYER, player)
+					.withLuck(player.getLuck());
 
-			lastHurtByPlayer = player; // Fake attacking player as the killer
-			// Spoof pos so drops spawn at the player
-			setPos(player.getX(), player.getY(), player.getZ());
-			((MobAccessor) this).botania_setLootTable(playerLoot);
-			super.dropFromLootTable(player.damageSources().playerAttack(player), wasRecentlyHit);
-			setPos(savePos.x(), savePos.y(), savePos.z());
-			lastHurtByPlayer = saveLastAttacker;
+			LootParams lootparams = builder.create(LootContextParamSets.ENTITY);
+			Position position = player.position();
+			// spawn drops at the player's position
+			table.getRandomItems(lootparams, getLootTableSeed(), stack -> {
+				if (!stack.isEmpty()) {
+					ItemEntity itementity = new ItemEntity(level, position.x(), position.y(), position.z(), stack);
+					itementity.setDefaultPickUpDelay();
+					level.addFreshEntity(itementity);
+				}
+			});
 		}
 
 		trueKiller = null;
@@ -1268,12 +1264,12 @@ public class GaiaGuardianEntity extends Mob {
 
 		if (dataValues.stream().map(SynchedEntityData.DataValue::id)
 				.anyMatch(id -> id == DATA_SOURCE_POS.id())) {
-			this.source = BlockPos.of(entityData.get(DATA_SOURCE_POS));
+			this.source = entityData.get(DATA_SOURCE_POS);
 			updateGaiaFight();
 		}
 		if (dataValues.stream().map(SynchedEntityData.DataValue::id)
-				.anyMatch(Set.of(DATA_BOSS_INFO_UUID_LOWER.id(), DATA_BOSS_INFO_UUID_UPPER.id())::contains)) {
-			this.bossInfoUUID = new UUID(entityData.get(DATA_BOSS_INFO_UUID_UPPER), entityData.get(DATA_BOSS_INFO_UUID_LOWER));
+				.anyMatch(id -> id == DATA_BOSS_INFO_UUID.id())) {
+			entityData.get(DATA_BOSS_INFO_UUID).ifPresent(uuid -> this.bossInfoUUID = uuid);
 		}
 	}
 

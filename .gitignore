@@ -71,6 +71,7 @@ Temporary Items
 
 # Logs
 *.log
+*.log.gz
 
 # Generated stubs / decompiled sources
 /data/

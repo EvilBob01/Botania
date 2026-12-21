@@ -76,13 +76,3 @@ Botania is licensed under the [Botania License](http://botaniamod.net/license.ph
 
 For information on contributing, please read `CONTRIBUTING.md`.
 
-## Mixin Troubleshooting
-
-Read this if you get crashes when depending on Botania and trying to launch in-dev.
-Botania uses Mixins to implement various features.
-This may cause issues when depending on Botania in-dev, since ForgeGradle/MixinGradle
-do not yet properly support this in-dev like Fabric does.
-As a workaround, disable refmaps by defining the `mixin.env.disableRefMap`
-JVM argument to `true`.
-
-

@@ -35,6 +35,7 @@ import vazkii.botania.common.block.PlatformBlock;
 import vazkii.botania.common.block.block_entity.PlatformBlockEntity;
 import vazkii.botania.common.block.mana.ManaPoolBlock;
 import vazkii.botania.common.brew.BotaniaBrews;
+import vazkii.botania.common.component.BotaniaDataComponents;
 import vazkii.botania.common.item.*;
 import vazkii.botania.common.item.equipment.bauble.TaintedBloodPendantItem;
 import vazkii.botania.common.item.equipment.tool.terrasteel.TerraShattererItem;
@@ -149,6 +150,9 @@ public final class ColorHandler {
 						manaItem != null ? (float) manaItem.getMana() / (float) Math.max(1, manaItem.getMaxMana()) : 0,
 						1));
 			}
+			if (stack.has(BotaniaDataComponents.CREATIVE_MANA)) {
+				return 0xFFFFCCCC;
+			}
 			return -1;
 		}, BotaniaItems.MANA_MIRROR, BotaniaItems.MANA_TABLET
 		);
@@ -228,9 +232,9 @@ public final class ColorHandler {
 	}
 
 	private static int addToColor(int color, int add) {
-		int red = Mth.clamp(FastColor.ARGB32.red(color) + add, 0, 255);
-		int green = Mth.clamp(FastColor.ARGB32.green(color) + add, 0, 255);
-		int blue = Mth.clamp(FastColor.ARGB32.blue(color) + add, 0, 255);
+		int red = Math.clamp(FastColor.ARGB32.red(color) + add, 0, 255);
+		int green = Math.clamp(FastColor.ARGB32.green(color) + add, 0, 255);
+		int blue = Math.clamp(FastColor.ARGB32.blue(color) + add, 0, 255);
 
 		return FastColor.ARGB32.color(red, green, blue);
 	}
