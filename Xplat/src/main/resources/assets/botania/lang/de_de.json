@@ -229,6 +229,7 @@
   "emi.category.botania.orechid_ignem": "Flammende Erchidee",
   "emi.category.botania.marimorphosis": "Tagemorphes",
 
+  "tag.block.botania.agricarnation.always_modifies": "Agrarnelke verändert Block bei Erfolg",
   "tag.block.botania.agricarnation.apply_bonemeal": "Agrarnelke wendet Knochenmehl an",
   "tag.block.botania.agricarnation.growth_candidate": "Agrarnelke Wachstumkandidat",
   "tag.block.botania.agricarnation.growth_excluded": "Von Agrarnelkenwachstum ausgeschlossen",
@@ -252,6 +253,7 @@
   "tag.block.botania.fabulous_mana_pools": "Fabelhafte Manabecken",
   "tag.block.botania.fel_blaze_base": "Basisblock für Gall-Lohe",
   "tag.block.botania.floating_flowers": "Schwebende Blumen",
+  "tag.block.botania.flower_position_spoofers": "Blumenposition-Täuscher",
   "tag.block.botania.functional_special_flowers": "Funktionale spezielle Blumen",
   "tag.block.botania.functional_floating_flowers": "Funktionale schwebende Blumen",
   "tag.block.botania.gaia_guardian_immune": "Immun gegenüber Wächter von Gaia",
@@ -3148,8 +3150,8 @@
 
   "botania.page.brewery16a": "Ein einfaches Gebräu, das den primären Effekt eines $(item)Goldenen Apfels$(0) nachahmt. Wenn es getrunken wird, gibt es den Effekt $(thing)Absorption IV$(0).",
   "botania.page.brewery16b": "Du wirst dich erkälten",
-
-
+  "botania.page.brewery18a": "Ein einfaches Gebräu, das einen $(item)Trank des sanften Falls$(0) nachahmt. Wenn es getrunken wird, gibt es den Effekt $(thing)Sanfter Fall$(0).",
+  "botania.page.brewery18b": "Und ich nenne es Magie",
 
   "botania.entry.flasks": "Brauflaschen",
   "botania.tagline.flasks": "Größere Gebräugefäße, die Ender-Essenz halten können",
@@ -4247,13 +4249,7 @@
   "botania.subtitle.unholyCloak": "Umhang der Sünde löst aus",
   "botania.subtitle.vineBallThrow": "Rankenknäuel fliegt",
   "botania.subtitle.virusInfect": "Virus infiziert",
-  "botania.subtitle.worldSeedTeleport": "Weltsamen teleportiert",
+  "botania.subtitle.worldSeedTeleport": "Weltsamen teleportiert"
 
 
-
-  "_commentUnmatchedBelow": "Keys below this line don't match anything in the English language file:",
-  "effect.botania.feather_feet.description": "Gewährt Immunität gegenüber Fallschaden.",
-  "effect.botania.feather_feet": "Federfuß",
-  "botania.page.complexBrews3a": "Wer unter dem Einfluss dieses Gebräus steht, ist komplett immun gegen Fallschaden.",
-  "botania.page.complexBrews3b": "Und ich nenne es Magie"
 }

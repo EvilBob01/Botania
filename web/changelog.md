@@ -113,12 +113,14 @@ Here's a general overview of what you can expect to change in terms of gameplay:
 {% include changelog_header.html version="Upcoming" %}
 The following changes will be released in an upcoming version of Botania for 1.20.1:
 
+* Change: Improved visibility of Daffomill direction particles
 * Fix: Alfheim portal storing or outputting items did not cause the chunk to be marked as unsaved
 * Fix: Heisei Dream attempted to brainwash mobs during their death animation
 * Fix: Guardian of Gaia wouldn't drop its head anymore
 * Fix: Looking at a charging Runic Altar no longer bugs out Immersive Portal rendering
   (Implemented along with a backport of a minor 1.21.1 visual change –
   the altar's small progress pie renders behind the item to craft instead of in front of it)
+* Fix: Reduce potential memory consumption of Orechid recipe cache
 
 ---
 

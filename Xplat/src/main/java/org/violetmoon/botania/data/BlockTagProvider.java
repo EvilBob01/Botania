@@ -474,6 +474,8 @@ public class BlockTagProvider extends IntrinsicHolderTagsProvider<Block> {
 				.add(Blocks.SUGAR_CANE, Blocks.CACTUS);
 		tag(BotaniaTags.Blocks.AGRICARNATION_GROWTH_EXCLUDED)
 				.add(Blocks.MANGROVE_LEAVES);
+		tag(BotaniaTags.Blocks.AGRICARNATION_ALWAYS_MODIFIES)
+				.add(Blocks.SUGAR_CANE, Blocks.CACTUS);
 
 		tag(BotaniaTags.Blocks.MUNCHDEW_CONSUMABLE).addTag(BlockTags.LEAVES);
 
@@ -492,6 +494,8 @@ public class BlockTagProvider extends IntrinsicHolderTagsProvider<Block> {
 
 		// for Diagonal Windows compatibility (DW adds its version of the block to the tag automatically)
 		tag(BotaniaTags.Blocks.FEL_BLAZE_BASE).add(Blocks.IRON_BARS);
+
+		tag(BotaniaTags.Blocks.FLOWER_POSITION_SPOOFERS).add(BotaniaBlocks.RED_STRINGED_SPOOFER);
 
 		registerMiningTags();
 	}

@@ -229,6 +229,7 @@
   "emi.category.botania.orechid_ignem": "炎矿兰",
   "emi.category.botania.marimorphosis": "异构花",
 
+
   "tag.block.botania.agricarnation.apply_bonemeal": "田园康乃馨可将该物品作为骨粉使用",
   "tag.block.botania.agricarnation.growth_candidate": "田园康乃馨可催熟的候选",
   "tag.block.botania.agricarnation.growth_excluded": "不适用于田园康乃馨催熟作用",
@@ -252,6 +253,7 @@
   "tag.block.botania.fabulous_mana_pools": "神话魔力池",
   "tag.block.botania.fel_blaze_base": "恶魔南瓜头召唤结构方块",
   "tag.block.botania.floating_flowers": "浮空花",
+
   "tag.block.botania.functional_special_flowers": "功能花",
   "tag.block.botania.functional_floating_flowers": "浮空功能花",
   "tag.block.botania.gaia_guardian_immune": "不影响盖亚仪式的方块",

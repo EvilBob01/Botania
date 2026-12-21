@@ -12,10 +12,13 @@ package org.violetmoon.botania.common.capabilities;
 import java.util.List;
 import java.util.function.Predicate;
 
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.ItemLike;
 
+import org.violetmoon.botania.api.BotaniaAPI;
 import org.violetmoon.botania.api.capability.registration.ApiIdRegistration;
 import org.violetmoon.botania.api.capability.registration.ApiProviderRegistration;
 import org.violetmoon.botania.api.capability.registration.ItemRegistrationNoContext;
@@ -23,8 +26,12 @@ import org.violetmoon.botania.api.capability.registration.ItemRegistrationWithCo
 import org.violetmoon.botania.api.item.capability.AvatarWieldable;
 import org.violetmoon.botania.api.item.capability.BlockProvider;
 import org.violetmoon.botania.api.item.capability.CoordBoundItem;
+import org.violetmoon.botania.api.item.capability.CustomApothecaryColor;
+import org.violetmoon.botania.api.item.capability.FlowerPlaceable;
 import org.violetmoon.botania.api.item.capability.HourglassMaterial;
+import org.violetmoon.botania.api.item.capability.ManaDiscountArmor;
 import org.violetmoon.botania.api.item.capability.ManaItem;
+import org.violetmoon.botania.api.item.capability.ManaProficiencyArmor;
 import org.violetmoon.botania.api.item.capability.Relic;
 import org.violetmoon.botania.common.component.BotaniaDataComponents;
 import org.violetmoon.botania.common.impl.mana.DefaultManaItemImpl;
@@ -54,7 +61,11 @@ public final class ItemCapabilities {
 		registration.register(AvatarWieldable.LOOKUP);
 		registration.register(BlockProvider.LOOKUP);
 		registration.register(CoordBoundItem.LOOKUP);
+		registration.register(CustomApothecaryColor.LOOKUP);
+		registration.register(FlowerPlaceable.LOOKUP);
 		registration.register(HourglassMaterial.LOOKUP);
+		registration.register(ManaDiscountArmor.LOOKUP);
+		registration.register(ManaProficiencyArmor.LOOKUP);
 		registration.register(ManaItem.LOOKUP);
 		registration.register(Relic.LOOKUP);
 	}
@@ -87,11 +98,46 @@ public final class ItemCapabilities {
 				)
 		));
 
+		//noinspection SuspiciousToArrayCall
+		registration.register(CustomApothecaryColor.LOOKUP, List.of(
+				// shimmering mushrooms
+				itemApi(stack -> stack.getItem() instanceof BlockItem blockItem
+						&& blockItem.getBlock() instanceof CustomApothecaryColor customColor
+								? customColor
+								: null,
+						BuiltInRegistries.BLOCK.stream()
+								.filter(CustomApothecaryColor.class::isInstance)
+								.filter(block -> BuiltInRegistries.BLOCK.getKey(block).getNamespace()
+										.equals(BotaniaAPI.MODID))
+								.toArray(ItemLike[]::new)),
+				// petals and runes
+				itemApiSelf(BuiltInRegistries.ITEM.stream()
+						.filter(CustomApothecaryColor.class::isInstance)
+						.filter(item -> BuiltInRegistries.ITEM.getKey(item).getNamespace()
+								.equals(BotaniaAPI.MODID))
+						.toArray(ItemLike[]::new))
+		));
+
+		registration.register(FlowerPlaceable.LOOKUP, List.of(
+				itemApiSelf(BotaniaItems.MANA_SPARK, BotaniaItems.CORPOREA_SPARK)
+		));
+
 		registration.register(HourglassMaterial.LOOKUP, List.of(
 				itemApi(HourglassMaterial.SAND, Items.SAND),
 				itemApi(HourglassMaterial.RED_SAND, Items.RED_SAND),
 				itemApi(HourglassMaterial.SOUL_SAND, Items.SOUL_SAND),
 				itemApi(HourglassMaterial.MANA_POWDER, BotaniaItems.MANA_POWDER)
+		));
+
+		registration.register(ManaDiscountArmor.LOOKUP, List.of(
+				itemApiSelf(
+						BotaniaItems.MANASTEEL_HELMET, BotaniaItems.ELEMENTIUM_HELMET,
+						BotaniaItems.TERRASTEEL_HELMET, BotaniaItems.MANAWEAVE_HELMET
+				)
+		));
+
+		registration.register(ManaProficiencyArmor.LOOKUP, List.of(
+				itemApiSelf(BotaniaItems.MANAWEAVE_HELMET)
 		));
 
 		registration.register(Relic.LOOKUP, List.of(
@@ -130,5 +176,10 @@ public final class ItemCapabilities {
 
 	public static <A> ItemRegistrationNoContext<A> itemApi(A singleton, ItemLike... items) {
 		return ItemRegistrationNoContext.forItems(stack -> singleton, items);
+	}
+
+	@SuppressWarnings("unchecked")
+	public static <A> ItemRegistrationNoContext<A> itemApiSelf(ItemLike... items) {
+		return ItemRegistrationNoContext.forItems(stack -> (A) stack.getItem(), items);
 	}
 }

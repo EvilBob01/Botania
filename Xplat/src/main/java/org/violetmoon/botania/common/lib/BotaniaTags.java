@@ -313,6 +313,13 @@ public class BotaniaTags {
 		 * that fails.
 		 */
 		public static final TagKey<Block> AGRICARNATION_APPLY_BONEMEAL = tag("agricarnation/apply_bonemeal");
+		/**
+		 * Blocks in this tag are expected to always change state when receiving a random tick. If they don't they
+		 * currently don't accept random ticks, but didn't disable them. (This is specifically a workaround for plants
+		 * like cactus or sugar cane, which track the number of accumulated random ticks via block state property, but
+		 * ignore random ticks based on a block configuration rather than a block state.)
+		 */
+		public static final TagKey<Block> AGRICARNATION_ALWAYS_MODIFIES = tag("agricarnation/always_modifies");
 
 		/**
 		 * Blocks in this tag can not have their state manipulated by a wand of the forest
@@ -418,6 +425,11 @@ public class BotaniaTags {
 		public static final TagKey<Block> TERRA_TRUNCATOR_CROWN_BLOCKS = tag("terra_truncator/crown_blocks");
 
 		public static final TagKey<Block> WOODEN_WALLS = tag("wooden_walls");
+
+		/**
+		 * Blocks that, if they have the Bound capability, allow repositioning a special flower's area of effect.
+		 */
+		public static final TagKey<Block> FLOWER_POSITION_SPOOFERS = tag("flower_position_spoofers");
 
 		public static final TagKey<Block> GOG_PEBBLE_SOURCES =
 				TagKey.create(Registries.BLOCK, gogRL("pebble_sources"));
