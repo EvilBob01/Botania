@@ -8,14 +8,14 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 
-import org.jetbrains.annotations.Nullable;
-
 import org.violetmoon.botania.api.block.entity.GeneratingFlowerBlockEntity;
 import org.violetmoon.botania.api.block.entity.RadiusDescriptor;
 import org.violetmoon.botania.api.block.state.BotaniaStateProperties;
 import org.violetmoon.botania.common.block.BotaniaBlocks;
 import org.violetmoon.botania.common.block.entity.BotaniaBlockEntities;
 import org.violetmoon.botania.common.component.BotaniaDataComponents;
+
+import org.jetbrains.annotations.Nullable;
 
 public class NightshadeBlockEntity extends GeneratingFlowerBlockEntity {
 	private static final String TAG_PASSIVE_DECAY_TICKS = "passiveDecayTicks";
