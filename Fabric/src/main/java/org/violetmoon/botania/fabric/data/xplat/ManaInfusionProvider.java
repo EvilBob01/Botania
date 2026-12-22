@@ -157,6 +157,8 @@ public class ManaInfusionProvider extends FabricRecipeProvider {
 		deconstructLossy(consumer, BotaniaItems.SUNNY_QUARTZ, BotaniaBlocks.SUNNY_QUART_BLOCK);
 		deconstructLossy(consumer, Items.STRING, ItemTags.WOOL);
 
+		alchemy(consumer, BotaniaBlocks.DAYBLOOM_MOTIF, BotaniaBlocks.DAYBLOOM, 2500);
+		alchemy(consumer, BotaniaBlocks.NIGHTSHADE_MOTIF, BotaniaBlocks.NIGHTSHADE, 2500);
 		alchemy(consumer, BotaniaBlocks.HYDROANGEAS_MOTIF, BotaniaBlocks.HYDROANGEAS, 2500);
 		mini(consumer, BotaniaBlocks.AGRICARNATION_PETITE, BotaniaBlocks.AGRICARNATION);
 		mini(consumer, BotaniaBlocks.BELLETHORNE_PETITE, BotaniaBlocks.BELLETHORNE);

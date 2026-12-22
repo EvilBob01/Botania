@@ -91,6 +91,8 @@ public class PetalApothecaryProvider extends FabricRecipeProvider {
 		make(consumer, BotaniaBlocks.PURE_DAISY, white, white, white, white);
 		make(consumer, BotaniaBlocks.MANASTAR, lightBlue, green, red, cyan);
 
+		make(consumer, BotaniaBlocks.DAYBLOOM, yellow, yellow, orange, lightBlue);
+		make(consumer, BotaniaBlocks.NIGHTSHADE, black, black, purple, gray);
 		make(consumer, BotaniaBlocks.ENDOFLAME, brown, brown, red, lightGray);
 		make(consumer, BotaniaBlocks.HYDROANGEAS, blue, blue, cyan, cyan);
 		make(consumer, BotaniaBlocks.THERMALILY, red, orange, orange, runeEarth, runeFire);
@@ -135,9 +137,6 @@ public class PetalApothecaryProvider extends FabricRecipeProvider {
 		make(consumer, BotaniaBlocks.SOLEGNOLIA, brown, brown, red, blue, redstoneRoot);
 		make(consumer, BotaniaBlocks.BERGAMUTE, orange, green, green, redstoneRoot);
 		make(consumer, BotaniaBlocks.LABELLIA, yellow, yellow, blue, white, black, runeAutumn, redstoneRoot, pixieDust);
-
-		make(consumer, BotaniaBlocks.DAYBLOOM_MOTIF, yellow, yellow, orange, lightBlue);
-		make(consumer, BotaniaBlocks.NIGHTSHADE_MOTIF, black, black, purple, gray);
 
 		ItemStack vazkiiHead = new ItemStack(Items.PLAYER_HEAD);
 		vazkiiHead.set(DataComponents.PROFILE,

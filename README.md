@@ -46,6 +46,7 @@ A new craftable item, since there's no other in-world way to obtain Enchanted So
 ### Daybloom (re-added)
 Present in older versions of Botania but removed upstream; restored here as a low-tier generating
 flower that produces mana **only during daylight hours**.
+- **Recipe (Petal Apothecary):** 2 yellow, 1 orange and 1 light blue petal — the original 1.7.10 recipe.
 - Generates 1 mana every 20 ticks while the sun is up.
 - Maximum mana pool: 300.
 - Decays after ~1 hour (72 000 ticks) unless planted on Enchanted Soil, same as Hydroangeas and
@@ -54,10 +55,14 @@ flower that produces mana **only during daylight hours**.
 ### Nightshade (re-added)
 The nocturnal counterpart to Daybloom, restored the same way: a low-tier generating flower that
 produces mana **only at night**.
+- **Recipe (Petal Apothecary):** 2 black, 1 purple and 1 gray petal — the original 1.7.10 recipe.
 - Generates 1 mana every 20 ticks while it is night.
 - Maximum mana pool: 300.
 - Decays after ~1 hour (72 000 ticks) unless planted on Enchanted Soil, same as Daybloom and
   Hydroangeas.
+
+Upstream uses those same petals for the decorative Daybloom and Nightshade Motifs. Here, motifs are made
+by infusing the real flower in a mana pool with an Alchemy Catalyst (2,500 mana), like the Hydroangeas Motif.
 
 ### Hydroangeas (modified)
 Hydroangeas already existed upstream with its own ~1 hour decay timer. We added the same Enchanted

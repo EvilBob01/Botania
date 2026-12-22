@@ -2129,7 +2129,8 @@ public class CraftingRecipeProvider extends FabricRecipeProvider {
 
 	private void registerFloatingFlowers(RecipeOutput recipeOutput) {
 		for (Block block : new Block[] {
-				BotaniaBlocks.PURE_DAISY, BotaniaBlocks.MANASTAR, BotaniaBlocks.HYDROANGEAS, BotaniaBlocks.ENDOFLAME,
+				BotaniaBlocks.PURE_DAISY, BotaniaBlocks.MANASTAR, BotaniaBlocks.DAYBLOOM, BotaniaBlocks.NIGHTSHADE,
+				BotaniaBlocks.HYDROANGEAS, BotaniaBlocks.ENDOFLAME,
 				BotaniaBlocks.THERMALILY, BotaniaBlocks.ROSA_ARCANA, BotaniaBlocks.MUNCHDEW, BotaniaBlocks.ENTROPINNYUM,
 				BotaniaBlocks.KEKIMURUS, BotaniaBlocks.GOURMARYLLIS, BotaniaBlocks.NARSLIMMUS, BotaniaBlocks.SPECTROLUS,
 				BotaniaBlocks.DANDELIFEON, BotaniaBlocks.RAFFLOWSIA, BotaniaBlocks.SHULK_ME_NOT,

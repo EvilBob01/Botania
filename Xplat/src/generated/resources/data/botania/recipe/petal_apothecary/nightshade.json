@@ -16,7 +16,7 @@
   ],
   "output": {
     "count": 1,
-    "id": "botania:nightshade_motif"
+    "id": "botania:nightshade"
   },
   "reagent": {
     "tag": "botania:seed_apothecary_reagent"

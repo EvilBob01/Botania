@@ -16,7 +16,7 @@
   ],
   "output": {
     "count": 1,
-    "id": "botania:daybloom_motif"
+    "id": "botania:daybloom"
   },
   "reagent": {
     "tag": "botania:seed_apothecary_reagent"
