@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-21T16:32:02.3925587	Botania: High Yield/Tags for minecraft:block
+// 1.21.1	2026-12-21T16:47:55.5702075	Botania: High Yield/Tags for minecraft:block
 423cafbe768880ca44cd1d9aa467721794a803a2 data/botania/tags/block/agricarnation/always_modifies.json
 7a68ff158ad853180a69e6a2276ae92648e36622 data/botania/tags/block/agricarnation/apply_bonemeal.json
 4e644771038ec0475ee832ba6109d8c859afb562 data/botania/tags/block/agricarnation/growth_candidate.json
@@ -26,8 +26,8 @@ c3cb51c6ce1dbe8639e8d7a826faeb5c6f4a6c54 data/botania/tags/block/floating_flower
 b73f8f1fa6131f06c905496177ee253d90d2173a data/botania/tags/block/functional_floating_flowers.json
 95789a39434348f8ba9389e273fa612d2dcbf389 data/botania/tags/block/functional_special_flowers.json
 632c12f4eb85e9293a2c7472465ffb5e8b998631 data/botania/tags/block/gaia_guardian_immune.json
-c3f74e49e952b57124279732d6b99d35446cd050 data/botania/tags/block/generating_floating_flowers.json
-d8c0b82b62c4f8e76f7d0be581205211b90a8f0f data/botania/tags/block/generating_special_flowers.json
+e8484ddfff71b5be6768930210fc67a9ea2ad30e data/botania/tags/block/generating_floating_flowers.json
+eb74a84b725bc9aff561ab6c6d4ecc5616278f7b data/botania/tags/block/generating_special_flowers.json
 44dbaa657d1cdd33c235a2b4fd292986765aa097 data/botania/tags/block/glimmering_dreamwood_logs.json
 af45cdf9cceb1b20e741dfc0d769b536c5225bff data/botania/tags/block/glimmering_flowers.json
 5dc32f38ab92b5305bdf06a8d9f2259c132a1450 data/botania/tags/block/glimmering_livingwood_logs.json
@@ -74,7 +74,7 @@ ecce163938cc925fe079c2984cf7301b86cc49fa data/minecraft/tags/block/dampens_vibra
 8c36ef26663fb0e578257603c1d2c9c440e47b33 data/minecraft/tags/block/dragon_immune.json
 5e3d052fd880c72e6cf251feb7baf0f1cc4b92e5 data/minecraft/tags/block/fence_gates.json
 08dcd70c9ce61b3db1c6f5df4024131856efb2a5 data/minecraft/tags/block/flowers.json
-04909f0dca1ea103836b91b4c5a92e7fad3cf75f data/minecraft/tags/block/flower_pots.json
+14cbc64b22c05eaa005c3187106c15db2027ef91 data/minecraft/tags/block/flower_pots.json
 f7564fb27f40366c91189740add1236534b0686e data/minecraft/tags/block/impermeable.json
 6b553bb9832d565598020d5d025cb828c1918cdc data/minecraft/tags/block/logs_that_burn.json
 6ed52809b902aaeb855eee79b173187c1446b7ae data/minecraft/tags/block/mineable/axe.json

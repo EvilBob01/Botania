@@ -91,6 +91,10 @@ public class BotaniaBlockLoot extends BlockLootSubProvider {
 		// Flower component saving
 		saveSpecialFlowerState(specialCases, BotaniaBlocks.GOURMARYLLIS, BotaniaBlocks.FLOATING_GOURMARYLLIS,
 				BotaniaDataComponents.STREAK_LENGTH, BotaniaDataComponents.LAST_REPEATS, BotaniaDataComponents.LAST_FOODS);
+		saveSpecialFlowerState(specialCases, BotaniaBlocks.DAYBLOOM, BotaniaBlocks.FLOATING_DAYBLOOM,
+				BotaniaDataComponents.DECAY_TICKS);
+		saveSpecialFlowerState(specialCases, BotaniaBlocks.NIGHTSHADE, BotaniaBlocks.FLOATING_NIGHTSHADE,
+				BotaniaDataComponents.DECAY_TICKS);
 		saveSpecialFlowerState(specialCases, BotaniaBlocks.HYDROANGEAS, BotaniaBlocks.FLOATING_HYDROANGEAS,
 				BotaniaDataComponents.COOLDOWN, BotaniaDataComponents.DECAY_TICKS);
 		saveSpecialFlowerState(specialCases, BotaniaBlocks.MUNCHDEW, BotaniaBlocks.FLOATING_MUNCHDEW,

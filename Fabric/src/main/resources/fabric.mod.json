@@ -43,6 +43,7 @@
       "org.violetmoon.botania.test.block.EntropinnyumUnethicalTntDetectionTest",
       "org.violetmoon.botania.test.block.ForceRelayTest",
       "org.violetmoon.botania.test.block.HopperhockTest",
+      "org.violetmoon.botania.test.block.FlowerDecayDropTest",
       "org.violetmoon.botania.test.block.IdleFlowerTickingTest",
       "org.violetmoon.botania.test.block.InterceptorTest",
       "org.violetmoon.botania.test.block.ManaSpreaderTest",

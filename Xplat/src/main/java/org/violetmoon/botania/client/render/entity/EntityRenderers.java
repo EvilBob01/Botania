@@ -138,6 +138,8 @@ public final class EntityRenderers {
 
 		consumer.register(BotaniaBlockEntities.PURE_DAISY, SpecialFlowerBlockEntityRenderer::new);
 		consumer.register(BotaniaBlockEntities.MANASTAR, SpecialFlowerBlockEntityRenderer::new);
+		consumer.register(BotaniaBlockEntities.DAYBLOOM, SpecialFlowerBlockEntityRenderer::new);
+		consumer.register(BotaniaBlockEntities.NIGHTSHADE, SpecialFlowerBlockEntityRenderer::new);
 		consumer.register(BotaniaBlockEntities.HYDROANGEAS, SpecialFlowerBlockEntityRenderer::new);
 		consumer.register(BotaniaBlockEntities.ENDOFLAME, SpecialFlowerBlockEntityRenderer::new);
 		consumer.register(BotaniaBlockEntities.THERMALILY, SpecialFlowerBlockEntityRenderer::new);

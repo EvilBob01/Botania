@@ -503,7 +503,7 @@ public final class BotaniaBlocks {
 					BlockBehaviour.Properties.ofFullCopy(WHITE_MYSTICAL_FLOWER),
 					() -> BotaniaBlockEntities.DAYBLOOM));
 	public static final Block FLOATING_DAYBLOOM = make(floating(LibBlockNames.SUBTILE_DAYBLOOM),
-			new FloatingSlowGeneratingFlowerBlock(BlockBehaviour.Properties.ofFullCopy(WHITE_MYSTICAL_FLOWER),
+			new FloatingSlowGeneratingFlowerBlock(BlockBehaviour.Properties.ofFullCopy(WHITE_FLOATING_FLOWER),
 					() -> BotaniaBlockEntities.DAYBLOOM));
 	public static final Block POTTED_DAYBLOOM = make(potted(LibBlockNames.SUBTILE_DAYBLOOM), flowerPot(DAYBLOOM, 0));
 
@@ -512,7 +512,7 @@ public final class BotaniaBlocks {
 					BlockBehaviour.Properties.ofFullCopy(WHITE_MYSTICAL_FLOWER),
 					() -> BotaniaBlockEntities.NIGHTSHADE));
 	public static final Block FLOATING_NIGHTSHADE = make(floating(LibBlockNames.SUBTILE_NIGHTSHADE),
-			new FloatingSlowGeneratingFlowerBlock(BlockBehaviour.Properties.ofFullCopy(WHITE_MYSTICAL_FLOWER),
+			new FloatingSlowGeneratingFlowerBlock(BlockBehaviour.Properties.ofFullCopy(WHITE_FLOATING_FLOWER),
 					() -> BotaniaBlockEntities.NIGHTSHADE));
 	public static final Block POTTED_NIGHTSHADE = make(potted(LibBlockNames.SUBTILE_NIGHTSHADE), flowerPot(NIGHTSHADE, 0));
 
@@ -2491,10 +2491,10 @@ public final class BotaniaBlocks {
 		r.accept(new SpecialFlowerBlockItem(MANASTAR, props), BuiltInRegistries.BLOCK.getKey(MANASTAR));
 		r.accept(new SpecialFlowerBlockItem(FLOATING_MANASTAR, props), BuiltInRegistries.BLOCK.getKey(FLOATING_MANASTAR));
 
-		r.accept(new SpecialFlowerBlockItem(DAYBLOOM, props), BuiltInRegistries.BLOCK.getKey(DAYBLOOM));
-		r.accept(new SpecialFlowerBlockItem(FLOATING_DAYBLOOM, props), BuiltInRegistries.BLOCK.getKey(FLOATING_DAYBLOOM));
-		r.accept(new SpecialFlowerBlockItem(NIGHTSHADE, props), BuiltInRegistries.BLOCK.getKey(NIGHTSHADE));
-		r.accept(new SpecialFlowerBlockItem(FLOATING_NIGHTSHADE, props), BuiltInRegistries.BLOCK.getKey(FLOATING_NIGHTSHADE));
+		r.accept(new DecayableSpecialFlowerBlockItem(DAYBLOOM, HydroangeasBlockEntity.DECAY_TIME, props), BuiltInRegistries.BLOCK.getKey(DAYBLOOM));
+		r.accept(new DecayableSpecialFlowerBlockItem(FLOATING_DAYBLOOM, HydroangeasBlockEntity.DECAY_TIME, props), BuiltInRegistries.BLOCK.getKey(FLOATING_DAYBLOOM));
+		r.accept(new DecayableSpecialFlowerBlockItem(NIGHTSHADE, HydroangeasBlockEntity.DECAY_TIME, props), BuiltInRegistries.BLOCK.getKey(NIGHTSHADE));
+		r.accept(new DecayableSpecialFlowerBlockItem(FLOATING_NIGHTSHADE, HydroangeasBlockEntity.DECAY_TIME, props), BuiltInRegistries.BLOCK.getKey(FLOATING_NIGHTSHADE));
 
 		r.accept(new DecayableSpecialFlowerBlockItem(HYDROANGEAS, HydroangeasBlockEntity.DECAY_TIME, props), BuiltInRegistries.BLOCK.getKey(
 				HYDROANGEAS));

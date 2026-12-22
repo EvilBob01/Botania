@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-13T12:28:37.463115323	Botania/Tags for minecraft:item
+// 1.21.1	2026-12-21T16:47:55.5781156	Botania: High Yield/Tags for minecraft:item
 665aee3cc41d8f1e66408e198692f4ebec572aba data/botania/tags/item/all_mana_pools.json
 2b5505ddf6b15ea500a714fd10bc4ec05fa3eef5 data/botania/tags/item/ancient_wills.json
 9c05adc2a63d8b6a2636d766d8858160e1308c25 data/botania/tags/item/burst_viewers.json
@@ -18,8 +18,8 @@ aa54c6d57f3514b1a61424ffd6c314669b345625 data/botania/tags/item/fabulous_mana_po
 c3cb51c6ce1dbe8639e8d7a826faeb5c6f4a6c54 data/botania/tags/item/floating_flowers.json
 b73f8f1fa6131f06c905496177ee253d90d2173a data/botania/tags/item/functional_floating_flowers.json
 95789a39434348f8ba9389e273fa612d2dcbf389 data/botania/tags/item/functional_special_flowers.json
-c3f74e49e952b57124279732d6b99d35446cd050 data/botania/tags/item/generating_floating_flowers.json
-d8c0b82b62c4f8e76f7d0be581205211b90a8f0f data/botania/tags/item/generating_special_flowers.json
+e8484ddfff71b5be6768930210fc67a9ea2ad30e data/botania/tags/item/generating_floating_flowers.json
+eb74a84b725bc9aff561ab6c6d4ecc5616278f7b data/botania/tags/item/generating_special_flowers.json
 44dbaa657d1cdd33c235a2b4fd292986765aa097 data/botania/tags/item/glimmering_dreamwood_logs.json
 af45cdf9cceb1b20e741dfc0d769b536c5225bff data/botania/tags/item/glimmering_flowers.json
 5dc32f38ab92b5305bdf06a8d9f2259c132a1450 data/botania/tags/item/glimmering_livingwood_logs.json
@@ -28,15 +28,14 @@ f3721dec0f979e073998e8a4cb88232c0e948cf2 data/botania/tags/item/ignored_by_endof
 7031861956185905c0b33100ef95db464a21453f data/botania/tags/item/lens_glue.json
 feaf72e7fc3c3e8ecf48a44f487aa8ad764191d7 data/botania/tags/item/livingwood_logs.json
 8cff8d18bc2a884d4d9bee2d69b6245c9f07930c data/botania/tags/item/loonium_offhand_equipment.json
-0b4e9eb2e57b7d0790ad2a0344733be5de39a297 data/botania/tags/item/mana_pool_dye_remover.json
 bf3c3b31ae7a898f7e11a2fd8c1189bc032dd38a data/botania/tags/item/mana_pools.json
+0b4e9eb2e57b7d0790ad2a0344733be5de39a297 data/botania/tags/item/mana_pool_dye_remover.json
 91e30b7c18f772066a7c180452ec5c21958b5f43 data/botania/tags/item/mana_powder_source_dusts.json
 396c3bff90826930860a95960225c1f96a1e5b96 data/botania/tags/item/mana_spark_augments.json
 f368c9bc4242b28fb92c65d9e9af268d4b2d4478 data/botania/tags/item/mana_using_items.json
 ec5a92238e82278a7259e4aeffddd970e047faa5 data/botania/tags/item/misc_floating_flowers.json
 bbe7e8372a043fbe4be724477e8a19b865735818 data/botania/tags/item/misc_special_flowers.json
 378df5bfdc9d35a43fb0a05ad1020788b24e08fd data/botania/tags/item/mundane_floating_flowers.json
-fa45485072532dd6a6b7c26657d3cf29c8f9a869 data/botania/tags/item/petal_apothecaries.json
 d62b9040436eda8b5a9ff69ce1062bf73d6f0689 data/botania/tags/item/petals.json
 fac8dc644bfaadc8712ce5f968577ce694aa9d14 data/botania/tags/item/petals/black.json
 68786d04e1357241fd4936a604fb21553240e2a2 data/botania/tags/item/petals/blue.json
@@ -54,6 +53,7 @@ c07af2de5802ac476b58f615af76c5d5153f064d data/botania/tags/item/petals/purple.js
 30692366f99d2a7c8e2c3479f9deccc4db5f2458 data/botania/tags/item/petals/red.json
 cbc631c6dcffc472e64a5bddc7e97e13f8996fb3 data/botania/tags/item/petals/white.json
 aa13b97caae2b476f3e43a011f72a93d1156fff0 data/botania/tags/item/petals/yellow.json
+fa45485072532dd6a6b7c26657d3cf29c8f9a869 data/botania/tags/item/petal_apothecaries.json
 e51fab8358421c8502b0d945a000b5f6639d7d8f data/botania/tags/item/petite_flowers.json
 19f439b3d61f5bf64da75a1784848d7edb78e976 data/botania/tags/item/pickable_block_providers.json
 292ab940fc5daac7fe88d0a04fcf26a7c58cf255 data/botania/tags/item/quartz_blocks.json

@@ -77,10 +77,12 @@ public final class ClientBlockCapabilities {
 				// flowers
 				blockEntityApi(BindableSpecialFlowerBlockEntity.BindableFlowerWandHud::new,
 						// generating flowers
-						BotaniaBlockEntities.DANDELIFEON, BotaniaBlockEntities.ENDOFLAME,
+						BotaniaBlockEntities.DANDELIFEON, BotaniaBlockEntities.DAYBLOOM,
+						BotaniaBlockEntities.ENDOFLAME,
 						BotaniaBlockEntities.ENTROPINNYUM, BotaniaBlockEntities.GOURMARYLLIS,
 						BotaniaBlockEntities.HYDROANGEAS, BotaniaBlockEntities.KEKIMURUS,
 						BotaniaBlockEntities.MUNCHDEW, BotaniaBlockEntities.NARSLIMMUS,
+						BotaniaBlockEntities.NIGHTSHADE,
 						BotaniaBlockEntities.RAFFLOWSIA, BotaniaBlockEntities.ROSA_ARCANA,
 						BotaniaBlockEntities.SHULK_ME_NOT, BotaniaBlockEntities.THERMALILY,
 

@@ -138,10 +138,10 @@ public class BlockTagProvider extends IntrinsicHolderTagsProvider<Block> {
 				BotaniaBlocks.FLOATING_SOLEGNOLIA, BotaniaBlocks.FLOATING_SOLEGNOLIA_PETITE
 		);
 		tag(BotaniaTags.Blocks.GENERATING_FLOATING_FLOWERS).add(
-				BotaniaBlocks.FLOATING_DANDELIFEON, BotaniaBlocks.FLOATING_ENDOFLAME,
+				BotaniaBlocks.FLOATING_DANDELIFEON, BotaniaBlocks.FLOATING_DAYBLOOM, BotaniaBlocks.FLOATING_ENDOFLAME,
 				BotaniaBlocks.FLOATING_ENTROPINNYUM, BotaniaBlocks.FLOATING_GOURMARYLLIS,
 				BotaniaBlocks.FLOATING_HYDROANGEAS, BotaniaBlocks.FLOATING_KEKIMURUS, BotaniaBlocks.FLOATING_MUNCHDEW,
-				BotaniaBlocks.FLOATING_NARSLIMMUS, BotaniaBlocks.FLOATING_RAFFLOWSIA,
+				BotaniaBlocks.FLOATING_NARSLIMMUS, BotaniaBlocks.FLOATING_NIGHTSHADE, BotaniaBlocks.FLOATING_RAFFLOWSIA,
 				BotaniaBlocks.FLOATING_ROSA_ARCANA, BotaniaBlocks.FLOATING_SHULK_ME_NOT,
 				BotaniaBlocks.FLOATING_SPECTROLUS, BotaniaBlocks.FLOATING_THERMALILY
 		);
@@ -216,9 +216,10 @@ public class BlockTagProvider extends IntrinsicHolderTagsProvider<Block> {
 				BotaniaBlocks.MANASTAR, BotaniaBlocks.PURE_DAISY, BotaniaBlocks.BERGAMUTE, BotaniaBlocks.SOLEGNOLIA,
 				BotaniaBlocks.SOLEGNOLIA_PETITE);
 		tag(BotaniaTags.Blocks.GENERATING_SPECIAL_FLOWERS).add(
-				BotaniaBlocks.DANDELIFEON, BotaniaBlocks.ENDOFLAME, BotaniaBlocks.ENTROPINNYUM,
+				BotaniaBlocks.DANDELIFEON, BotaniaBlocks.DAYBLOOM, BotaniaBlocks.ENDOFLAME, BotaniaBlocks.ENTROPINNYUM,
 				BotaniaBlocks.GOURMARYLLIS, BotaniaBlocks.HYDROANGEAS, BotaniaBlocks.KEKIMURUS,
-				BotaniaBlocks.MUNCHDEW, BotaniaBlocks.NARSLIMMUS, BotaniaBlocks.RAFFLOWSIA, BotaniaBlocks.ROSA_ARCANA,
+				BotaniaBlocks.MUNCHDEW, BotaniaBlocks.NARSLIMMUS, BotaniaBlocks.NIGHTSHADE, BotaniaBlocks.RAFFLOWSIA,
+				BotaniaBlocks.ROSA_ARCANA,
 				BotaniaBlocks.SHULK_ME_NOT, BotaniaBlocks.SPECTROLUS, BotaniaBlocks.THERMALILY
 		);
 		tag(BotaniaTags.Blocks.FUNCTIONAL_SPECIAL_FLOWERS).add(
@@ -441,10 +442,10 @@ public class BlockTagProvider extends IntrinsicHolderTagsProvider<Block> {
 						// misc
 						BotaniaBlocks.POTTED_MANASTAR, BotaniaBlocks.POTTED_PURE_DAISY, BotaniaBlocks.POTTED_BERGAMUTE,
 						// generating
-						BotaniaBlocks.POTTED_DANDELIFEON, BotaniaBlocks.POTTED_ENDOFLAME,
+						BotaniaBlocks.POTTED_DANDELIFEON, BotaniaBlocks.POTTED_DAYBLOOM, BotaniaBlocks.POTTED_ENDOFLAME,
 						BotaniaBlocks.POTTED_ENTROPINNYUM, BotaniaBlocks.POTTED_GOURMARYLLIS,
 						BotaniaBlocks.POTTED_HYDROANGEAS, BotaniaBlocks.POTTED_KEKIMURUS, BotaniaBlocks.POTTED_MUNCHDEW,
-						BotaniaBlocks.POTTED_NARSLIMMUS, BotaniaBlocks.POTTED_RAFFLOWSIA,
+						BotaniaBlocks.POTTED_NARSLIMMUS, BotaniaBlocks.POTTED_NIGHTSHADE, BotaniaBlocks.POTTED_RAFFLOWSIA,
 						BotaniaBlocks.POTTED_ROSA_ARCANA, BotaniaBlocks.POTTED_SHULK_ME_NOT,
 						BotaniaBlocks.POTTED_SPECTROLUS, BotaniaBlocks.POTTED_THERMALILY,
 						// functional
