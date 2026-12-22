@@ -10,6 +10,8 @@ loom {
         gameTest {
             server()
             vmArg("-Dfabric-api.gametest=1")
+            // Loader shuffles mod order in dev; if tests register before our blocks, the per-flower tests silently vanish
+            vmArg("-Dfabric.debug.disableModShuffle=true")
         }
 
         xplatDatagen {
